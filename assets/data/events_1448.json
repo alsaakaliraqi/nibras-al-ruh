@@ -1,0 +1,1371 @@
+{
+ "source": "مكتب سماحة السيد السيستاني (دام ظله) - كراس مواقيت الأهلة لعام 1448هـ",
+ "disclaimer": "بداية الشهور القمرية تعتمد على ثبوت رؤية الهلال شرعاً، والتواريخ الميلادية متوقعة فلكياً وفق أفق النجف الأشرف",
+ "year": 1448,
+ "months": [
+  {
+   "month": 1,
+   "name": "محرم الحرام",
+   "expected_start": "2026-06-17",
+   "expected_length": 29,
+   "status": "expected"
+  },
+  {
+   "month": 2,
+   "name": "صفر",
+   "expected_start": "2026-07-16",
+   "expected_length": 30,
+   "status": "expected"
+  },
+  {
+   "month": 3,
+   "name": "ربيع الأول",
+   "expected_start": "2026-08-15",
+   "expected_length": 29,
+   "status": "expected"
+  },
+  {
+   "month": 4,
+   "name": "ربيع الآخر",
+   "expected_start": "2026-09-13",
+   "expected_length": 30,
+   "status": "expected"
+  },
+  {
+   "month": 5,
+   "name": "جمادى الأولى",
+   "expected_start": "2026-10-13",
+   "expected_length": 30,
+   "status": "expected"
+  },
+  {
+   "month": 6,
+   "name": "جمادى الآخرة",
+   "expected_start": "2026-11-12",
+   "expected_length": 29,
+   "status": "expected"
+  },
+  {
+   "month": 7,
+   "name": "رجب",
+   "expected_start": "2026-12-11",
+   "expected_length": 30,
+   "status": "expected"
+  },
+  {
+   "month": 8,
+   "name": "شعبان",
+   "expected_start": "2027-01-10",
+   "expected_length": 30,
+   "status": "expected"
+  },
+  {
+   "month": 9,
+   "name": "شهر رمضان",
+   "expected_start": "2027-02-09",
+   "expected_length": 29,
+   "status": "expected"
+  },
+  {
+   "month": 10,
+   "name": "شوال",
+   "expected_start": "2027-03-10",
+   "expected_length": 30,
+   "status": "expected"
+  },
+  {
+   "month": 11,
+   "name": "ذي القعدة",
+   "expected_start": "2027-04-09",
+   "expected_length": 29,
+   "status": "expected"
+  },
+  {
+   "month": 12,
+   "name": "ذي الحجة",
+   "expected_start": "2027-05-08",
+   "expected_length": 29,
+   "status": "expected"
+  }
+ ],
+ "events": [
+  {
+   "month": 1,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "بداية السنة الهجرية",
+   "riwaya": false,
+   "expected_gregorian": "2026-06-17"
+  },
+  {
+   "month": 1,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "بداية المحاصرة للنبي الأكرم (ص) في شعب أبي طالب، سنة (3) قبل الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-06-17"
+  },
+  {
+   "month": 1,
+   "day": 2,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "ورود الإمام الحسين بن علي بن أبي طالب (ع) أرض كربلاء، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-06-18"
+  },
+  {
+   "month": 1,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "ورود عمر بن سعد مع جيشه أرض كربلاء، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-06-19"
+  },
+  {
+   "month": 1,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "واقعة الطف واستشهاد الإمام الحسين (ع)، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-06-26"
+  },
+  {
+   "month": 1,
+   "day": 12,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "دخول سبايا أهل البيت (ع) إلى الكوفة، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-06-28"
+  },
+  {
+   "month": 1,
+   "day": 13,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "دفن أجساد شهداء الطف (ع)، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-06-29"
+  },
+  {
+   "month": 1,
+   "day": 19,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج سبايا أهل البيت (ع) من الكوفة إلى الشام، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-05"
+  },
+  {
+   "month": 1,
+   "day": 22,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "وصول الإمام أمير المؤمنين (ع) إلى صفين، سنة (37هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-08"
+  },
+  {
+   "month": 1,
+   "day": 23,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "الاعتداء الأثيم بتفجير حرم الإمامين العسكريين (ع)، سنة (1427هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-09"
+  },
+  {
+   "month": 1,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام علي بن الحسين زين العابدين (ع) في المدينة المنورة، سنة (95هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-11"
+  },
+  {
+   "month": 1,
+   "day": 26,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة علي بن الحسن المثلث (علي الخير) (رض)، سنة (146هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-12"
+  },
+  {
+   "month": 1,
+   "day": 28,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة الصحابي الجليل حذيفة بن اليمان (رض)، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-14"
+  },
+  {
+   "month": 1,
+   "day": 28,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "إحضار الإمام محمد بن علي الجواد (ع) من المدينة المنورة إلى بغداد، سنة (220هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-14"
+  },
+  {
+   "month": 2,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "واقعة صفين، سنة (37هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-16"
+  },
+  {
+   "month": 2,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "دخول سبايا آل البيت (ع) إلى بلاد الشام، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-16"
+  },
+  {
+   "month": 2,
+   "day": 2,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة زيد بن علي بن الحسين (ع)، سنة (121هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-17"
+  },
+  {
+   "month": 2,
+   "day": 5,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة رقية بنت الإمام الحسين (ع)، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-20"
+  },
+  {
+   "month": 2,
+   "day": 7,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام الحسن بن علي بن أبي طالب (ع)، سنة (50هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-22"
+  },
+  {
+   "month": 2,
+   "day": 8,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة الصحابي الجليل سلمان الفارسي (رض)، سنة (35هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-23"
+  },
+  {
+   "month": 2,
+   "day": 9,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الصحابي الجليل عمار بن ياسر (رض)، سنة (37هـ)، في معركة صفين",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-24"
+  },
+  {
+   "month": 2,
+   "day": 9,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "واقعة النهروان، سنة (38هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-24"
+  },
+  {
+   "month": 2,
+   "day": 14,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة محمد بن أبي بكر (رض) في مصر، سنة (38هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-07-29"
+  },
+  {
+   "month": 2,
+   "day": 17,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام علي بن موسى الرضا (ع)، سنة (203هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-08-01"
+  },
+  {
+   "month": 2,
+   "day": 20,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "ورود السبايا من آل بيت النبي (ص) أرض كربلاء، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-04"
+  },
+  {
+   "month": 2,
+   "day": 28,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة النبي الأكرم (ص)، سنة (11هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-12"
+  },
+  {
+   "month": 3,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "مبيت الإمام أمير المؤمنين علي بن أبي طالب (ع) في فراش النبي الأكرم (ص) وهجرة النبي (ص) إلى المدينة المنورة",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-15"
+  },
+  {
+   "month": 3,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "إحراق الكعبة المشرفة بالمنجنيق بأمر حصين بن نمير قائد جيش يزيد، سنة (64هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-17"
+  },
+  {
+   "month": 3,
+   "day": 4,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج النبي (ص) من غار ثور متوجهاً إلى المدينة المنورة في السنة الأولى من الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-18"
+  },
+  {
+   "month": 3,
+   "day": 5,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة السيدة سكينة بنت الإمام الحسين (ع)، سنة (117هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-19"
+  },
+  {
+   "month": 3,
+   "day": 8,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام الحسن العسكري (ع)، سنة (260هـ)، وبداية إمامة بقية الله الأعظم الحجة بن الحسن العسكري (عج)",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-22"
+  },
+  {
+   "month": 3,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة عبد المطلب جد النبي الأكرم (ص) في السنة الثامنة من ولادته، سنة (45) قبل الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-24"
+  },
+  {
+   "month": 3,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "زواج الرسول الأكرم (ص) من خديجة الكبرى (ع)، وهو في سن الخامسة والعشرين، سنة (28) قبل الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-24"
+  },
+  {
+   "month": 3,
+   "day": 12,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة النبي الأكرم (ص)",
+   "riwaya": true,
+   "expected_gregorian": "2026-08-26"
+  },
+  {
+   "month": 3,
+   "day": 12,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "دخول النبي الأكرم (ص) المدينة المنورة في السنة الأولى من الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-26"
+  },
+  {
+   "month": 3,
+   "day": 17,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة سيد الرسل محمد بن عبد الله (ص)، سنة (53) قبل الهجرة، على الرواية المشهورة",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-31"
+  },
+  {
+   "month": 3,
+   "day": 17,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام جعفر بن محمد الصادق (ع)، سنة (83هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-08-31"
+  },
+  {
+   "month": 3,
+   "day": 22,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة بني النضير، سنة (4) للهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-09-05"
+  },
+  {
+   "month": 3,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "استشهاد سعيد بن جبير (رض) على يد الحجاج، سنة (95هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-09-08"
+  },
+  {
+   "month": 3,
+   "day": 26,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "إبرام معاهدة الصلح بين الإمام الحسن بن علي بن أبي طالب (ع) ومعاوية بن أبي سفيان، سنة (41هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-09-09"
+  },
+  {
+   "month": 4,
+   "day": 8,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة سيدة نساء العالمين فاطمة الزهراء (ع)، سنة (11هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-09-20"
+  },
+  {
+   "month": 4,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام الحسن العسكري (ع)، سنة (232هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-09-22"
+  },
+  {
+   "month": 4,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة السيدة فاطمة المعصومة بنت الإمام موسى بن جعفر الكاظم (ع)، سنة (201هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-09-22"
+  },
+  {
+   "month": 4,
+   "day": 14,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج المختار الثقفي (رض) في الكوفة للأخذ بثأر الإمام الحسين (ع)، سنة (66هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-09-26"
+  },
+  {
+   "month": 5,
+   "day": 5,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة السيدة زينب بنت الإمام أمير المؤمنين (ع)، سنة (5هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-10-17"
+  },
+  {
+   "month": 5,
+   "day": 6,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "حرب مؤتة واستشهاد جعفر بن أبي طالب (ع)، سنة (8هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-10-18"
+  },
+  {
+   "month": 5,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "واقعة الجمل، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-10-22"
+  },
+  {
+   "month": 5,
+   "day": 13,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة سيدة نساء العالمين فاطمة الزهراء (ع)، سنة (11هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-10-25"
+  },
+  {
+   "month": 5,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "فتح البصرة على يد الإمام أمير المؤمنين (ع)، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-10-27"
+  },
+  {
+   "month": 5,
+   "day": 19,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة زيد بن صوحان (رض) في حرب الجمل، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-10-31"
+  },
+  {
+   "month": 5,
+   "day": 22,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة القاسم بن الإمام موسى بن جعفر (ع)، سنة (192هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-11-03"
+  },
+  {
+   "month": 5,
+   "day": 27,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "تجدد الاعتداء على مرقد الإمامين العسكريين (ع) في سامراء بتفجير المأذنتين الشريفتين، سنة (1428هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-11-08"
+  },
+  {
+   "month": 5,
+   "day": 30,
+   "last_day_of_month": true,
+   "type": "wafat",
+   "text": "وفاة محمد بن عثمان بن سعيد العمري الخلاني (رض) السفير الثاني للإمام المهدي (عج)، سنة (304هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-11-11"
+  },
+  {
+   "month": 6,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة سيدة نساء العالمين فاطمة الزهراء (ع)، سنة (11هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-11-14"
+  },
+  {
+   "month": 6,
+   "day": 13,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة أم البنين أم العباس وإخوته (ع)، سنة (64هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-11-24"
+  },
+  {
+   "month": 6,
+   "day": 19,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "زواج عبد الله وآمنة والدي النبي الأكرم (ص)",
+   "riwaya": false,
+   "expected_gregorian": "2026-11-30"
+  },
+  {
+   "month": 6,
+   "day": 20,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة سيدة نساء العالمين فاطمة الزهراء (ع)، سنة (8) قبل الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-01"
+  },
+  {
+   "month": 6,
+   "day": 21,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "رجوع الإمام أمير المؤمنين (ع) من حرب الجمل، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-02"
+  },
+  {
+   "month": 6,
+   "day": 21,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة أم كلثوم بنت الإمام أمير المؤمنين (ع)، سنة (61هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-02"
+  },
+  {
+   "month": 6,
+   "day": 29,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة السيد محمد بن الإمام علي الهادي (ع)، سنة (252هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-10"
+  },
+  {
+   "month": 7,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام محمد بن علي الباقر (ع)، سنة (57هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-12-11"
+  },
+  {
+   "month": 7,
+   "day": 2,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام علي بن محمد الهادي (ع)، سنة (212هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-12"
+  },
+  {
+   "month": 7,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة تبوك، سنة (9هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-13"
+  },
+  {
+   "month": 7,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام علي بن محمد الهادي (ع)، سنة (254هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-13"
+  },
+  {
+   "month": 7,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام محمد بن علي الجواد (ع)، سنة (195هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-20"
+  },
+  {
+   "month": 7,
+   "day": 11,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "وصول الإمام أمير المؤمنين (ع) إلى الكوفة بعد حرب الجمل، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-21"
+  },
+  {
+   "month": 7,
+   "day": 12,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "دخول الإمام أمير المؤمنين (ع) الكوفة واتخاذها مقراً للخلافة، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-22"
+  },
+  {
+   "month": 7,
+   "day": 13,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام أمير المؤمنين (ع)، سنة (23) قبل الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-23"
+  },
+  {
+   "month": 7,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "تحويل القبلة من بيت المقدس إلى الكعبة المشرفة، سنة (2هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-12-25"
+  },
+  {
+   "month": 7,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة السيدة زينب بنت الإمام أمير المؤمنين (ع)، سنة (62هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2026-12-25"
+  },
+  {
+   "month": 7,
+   "day": 18,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة إبراهيم بن الرسول الأكرم (ص)، سنة (10هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2026-12-28"
+  },
+  {
+   "month": 7,
+   "day": 24,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "فتح خيبر على يد الإمام علي بن أبي طالب (ع)، سنة (7هـ)، وعودة جعفر بن أبي طالب (ع) من الحبشة",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-03"
+  },
+  {
+   "month": 7,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام موسى بن جعفر الكاظم (ع)، سنة (183هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-04"
+  },
+  {
+   "month": 7,
+   "day": 26,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة أبي طالب (ع) عم النبي الأكرم (ص)، سنة (3) قبل الهجرة",
+   "riwaya": true,
+   "expected_gregorian": "2027-01-05"
+  },
+  {
+   "month": 7,
+   "day": 27,
+   "last_day_of_month": false,
+   "type": "eid",
+   "text": "بعثة النبي الأكرم (ص)، سنة (13) قبل الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-06"
+  },
+  {
+   "month": 7,
+   "day": 28,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج الإمام الحسين (ع) من المدينة إلى مكة، سنة (60هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-07"
+  },
+  {
+   "month": 8,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة سبط النبي الأكرم (ص) الإمام الحسين بن علي (ع)، سنة (4هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-12"
+  },
+  {
+   "month": 8,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "دخول الإمام الحسين (ع) مكة، سنة (60هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-12"
+  },
+  {
+   "month": 8,
+   "day": 4,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة العباس بن علي بن أبي طالب (ع)، سنة (26هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-13"
+  },
+  {
+   "month": 8,
+   "day": 5,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام علي بن الحسين زين العابدين (ع)، سنة (38هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-14"
+  },
+  {
+   "month": 8,
+   "day": 11,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة علي الأكبر بن الإمام الحسين (ع)، سنة (33هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-20"
+  },
+  {
+   "month": 8,
+   "day": 12,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة الحسين بن روح (رض) السفير الثالث للإمام المهدي (عج)، سنة (326هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-21"
+  },
+  {
+   "month": 8,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة بقية الله الأعظم الحجة بن الحسن العسكري (عج)، سنة (255هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-24"
+  },
+  {
+   "month": 8,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة علي بن محمد السمري (رض) السفير الرابع للإمام المهدي (عج)، سنة (329هـ)، وفي هذا اليوم بدأت الغيبة الكبرى",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-24"
+  },
+  {
+   "month": 8,
+   "day": 19,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة بني المصطلق، سنة (5هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-01-28"
+  },
+  {
+   "month": 9,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة عثمان بن سعيد (رض) النائب الأول للإمام المهدي (عج)، سنة (267هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-09"
+  },
+  {
+   "month": 9,
+   "day": 2,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "تولي الإمام الرضا (ع) ولاية عهد المأمون العباسي، سنة (201هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2027-02-10"
+  },
+  {
+   "month": 9,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة تبوك، سنة (9هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-11"
+  },
+  {
+   "month": 9,
+   "day": 6,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "بيعة الناس للإمام الرضا (ع)، سنة (201هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2027-02-14"
+  },
+  {
+   "month": 9,
+   "day": 8,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج النبي الأكرم (ص) لغزوة بدر الكبرى، سنة (2هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-16"
+  },
+  {
+   "month": 9,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة الصديقة خديجة الكبرى (ع)، سنة (3) قبل الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-18"
+  },
+  {
+   "month": 9,
+   "day": 12,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "المؤاخاة بين المهاجرين والأنصار في المدينة المنورة، السنة الأولى للهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-20"
+  },
+  {
+   "month": 9,
+   "day": 14,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "مقتل المختار الثقفي (رض)، سنة (67هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-22"
+  },
+  {
+   "month": 9,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة سبط النبي الأكرم (ص) الإمام الحسن بن علي بن أبي طالب (ع)، سنة (3هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-23"
+  },
+  {
+   "month": 9,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج مسلم بن عقيل (ع) رسولاً عن الإمام الحسين (ع) لأهل الكوفة، سنة (60هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-23"
+  },
+  {
+   "month": 9,
+   "day": 17,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "عروج الرسول الأكرم (ص) إلى السماء قبل ستة أشهر من الهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-25"
+  },
+  {
+   "month": 9,
+   "day": 17,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "معركة بدر، سنة (2هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-25"
+  },
+  {
+   "month": 9,
+   "day": 19,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "جرح الإمام أمير المؤمنين (ع) على يد أشقى الأولين والآخرين عبد الرحمن ابن ملجم، سنة (40هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-27"
+  },
+  {
+   "month": 9,
+   "day": 20,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "فتح مكة، سنة (8هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-02-28"
+  },
+  {
+   "month": 9,
+   "day": 21,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة مولى المتقين الإمام أمير المؤمنين (ع)، سنة (40هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-01"
+  },
+  {
+   "month": 9,
+   "day": 23,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "ليلة الثالث والعشرين منه ليلة القدر على أقرب الاحتمالات فيها",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-03"
+  },
+  {
+   "month": 10,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "eid",
+   "text": "عيد الفطر المبارك",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-10"
+  },
+  {
+   "month": 10,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "معركة الخندق، سنة (5هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2027-03-12"
+  },
+  {
+   "month": 10,
+   "day": 4,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة حنين، سنة (8هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2027-03-13"
+  },
+  {
+   "month": 10,
+   "day": 5,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "توجه الإمام أمير المؤمنين (ع) إلى صفين، سنة (36هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-14"
+  },
+  {
+   "month": 10,
+   "day": 8,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "هدم قبور أئمة البقيع (ع)، سنة (1344هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-17"
+  },
+  {
+   "month": 10,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة السيد عبد العظيم الحسني (رض)، سنة (252هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-24"
+  },
+  {
+   "month": 10,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "معركة أحد وشهادة حمزة سيد الشهداء (ع)، سنة (3هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-24"
+  },
+  {
+   "month": 10,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "رد الشمس للإمام أمير المؤمنين (ع) في المدينة المنورة في مسجد الفضيخ والمعروف بمسجد رد الشمس، سنة (3هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-24"
+  },
+  {
+   "month": 10,
+   "day": 15,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة بني القينقاع، سنة (2هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-24"
+  },
+  {
+   "month": 10,
+   "day": 17,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة بني سليم، سنة (2هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-03-26"
+  },
+  {
+   "month": 10,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام جعفر بن محمد الصادق (ع)، سنة (148هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-04-03"
+  },
+  {
+   "month": 10,
+   "day": 27,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج النبي الأكرم (ص) إلى الطائف لدعوتهم إلى الإسلام",
+   "riwaya": false,
+   "expected_gregorian": "2027-04-05"
+  },
+  {
+   "month": 11,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة السيدة فاطمة المعصومة بنت الإمام موسى بن جعفر الكاظم (ع)، سنة (173هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2027-04-09"
+  },
+  {
+   "month": 11,
+   "day": 5,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "تجديد بناء الكعبة المعظمة على يد إبراهيم الخليل وولده إسماعيل (ع)",
+   "riwaya": false,
+   "expected_gregorian": "2027-04-13"
+  },
+  {
+   "month": 11,
+   "day": 9,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "إرسال مسلم بن عقيل (ع) رسالة إلى الإمام الحسين (ع) عن أحوال الكوفة وأهلها، سنة (60هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-04-17"
+  },
+  {
+   "month": 11,
+   "day": 11,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة الإمام علي بن موسى الرضا (ع)، سنة (148هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-04-19"
+  },
+  {
+   "month": 11,
+   "day": 23,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "غزوة بني قريظة، سنة (5هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-01"
+  },
+  {
+   "month": 11,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "يوم دحو الأرض من تحت الكعبة المشرفة",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-03"
+  },
+  {
+   "month": 11,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج النبي الأكرم (ص) من المدينة لأداء فريضة الحج، سنة (10هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-03"
+  },
+  {
+   "month": 11,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج الإمام علي بن موسى الرضا (ع) من المدينة المنورة إلى خراسان، سنة (200هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-03"
+  },
+  {
+   "month": 11,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "wiladah",
+   "text": "ولادة محمد بن أبي بكر (رض)، سنة (10) للهجرة",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-03"
+  },
+  {
+   "month": 11,
+   "day": 29,
+   "last_day_of_month": true,
+   "type": "shahadah",
+   "text": "شهادة الإمام محمد بن علي الجواد (ع)، سنة (220هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-07"
+  },
+  {
+   "month": 12,
+   "day": 1,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "زواج الإمام أمير المؤمنين علي بن أبي طالب (ع) من فاطمة الزهراء (ع)، سنة (2هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-08"
+  },
+  {
+   "month": 12,
+   "day": 3,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "دخول النبي الأكرم (ص) مكة في حجة الوداع، سنة (10هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-10"
+  },
+  {
+   "month": 12,
+   "day": 4,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "سجن الإمام موسى بن جعفر (ع)، سنة (179هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-11"
+  },
+  {
+   "month": 12,
+   "day": 7,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة الإمام محمد الباقر (ع)، سنة (114هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-14"
+  },
+  {
+   "month": 12,
+   "day": 8,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "يوم التروية",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-15"
+  },
+  {
+   "month": 12,
+   "day": 8,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج الإمام الحسين بن علي (ع) من مكة إلى الكوفة، سنة (60هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-15"
+  },
+  {
+   "month": 12,
+   "day": 9,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "يوم عرفة",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-16"
+  },
+  {
+   "month": 12,
+   "day": 9,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة العبد الصالح سفير الحسين (ع) لأهل الكوفة مسلم بن عقيل (ع) مع هاني بن عروة (رض)، سنة (60هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-16"
+  },
+  {
+   "month": 12,
+   "day": 10,
+   "last_day_of_month": false,
+   "type": "eid",
+   "text": "عيد الأضحى المبارك",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-17"
+  },
+  {
+   "month": 12,
+   "day": 11,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "رمي الحجاج بن يوسف الثقفي الكعبة المشرفة بالمنجنيق، سنة (73هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-18"
+  },
+  {
+   "month": 12,
+   "day": 14,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "نحلة النبي الأكرم (ص) فدك لفاطمة الزهراء (ع)، سنة (7هـ)",
+   "riwaya": true,
+   "expected_gregorian": "2027-05-21"
+  },
+  {
+   "month": 12,
+   "day": 18,
+   "last_day_of_month": false,
+   "type": "eid",
+   "text": "عيد الغدير الأغر، سنة (10هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-25"
+  },
+  {
+   "month": 12,
+   "day": 19,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "بيعة المسلمين الإمام أمير المؤمنين علي بن أبي طالب (ع) بالخلافة، سنة (35هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-26"
+  },
+  {
+   "month": 12,
+   "day": 22,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة ميثم التمار (رض)، سنة (60هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-29"
+  },
+  {
+   "month": 12,
+   "day": 23,
+   "last_day_of_month": false,
+   "type": "shahadah",
+   "text": "شهادة طفلي مسلم بن عقيل (ع) واسمهما محمد وإبراهيم، سنة (62هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-30"
+  },
+  {
+   "month": 12,
+   "day": 24,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "خروج النبي الأكرم (ص) بأهل بيته (ع) للمباهلة مع نصارى نجران، سنة (10هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-05-31"
+  },
+  {
+   "month": 12,
+   "day": 25,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "نزول سورة (هل أتى) في المدينة في شأن أهل البيت (ع)",
+   "riwaya": false,
+   "expected_gregorian": "2027-06-01"
+  },
+  {
+   "month": 12,
+   "day": 27,
+   "last_day_of_month": false,
+   "type": "wafat",
+   "text": "وفاة علي بن جعفر الصادق (ع)، سنة (210هـ)، الملقب بـ(العريضي)",
+   "riwaya": false,
+   "expected_gregorian": "2027-06-03"
+  },
+  {
+   "month": 12,
+   "day": 28,
+   "last_day_of_month": false,
+   "type": "tarikhi",
+   "text": "وقعة الحرة التي استباح فيها جيش يزيد بن معاوية المدينة المنورة، سنة (63هـ)",
+   "riwaya": false,
+   "expected_gregorian": "2027-06-04"
+  }
+ ]
+}
