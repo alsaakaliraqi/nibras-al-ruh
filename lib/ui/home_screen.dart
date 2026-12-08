@@ -22,7 +22,7 @@ const _typeLabel = {
 
 String fmtTime(DateTime? t) {
   if (t == null) return '--:--';
-  final l = t.toLocal();
+  final l = t.toLocal().add(const Duration(seconds: 30));
   final h12 = l.hour % 12 == 0 ? 12 : l.hour % 12;
   final m = l.minute.toString().padLeft(2, '0');
   return '$h12:$m ${l.hour < 12 ? 'ص' : 'م'}';
@@ -99,9 +99,12 @@ class _HomeScreenState extends State<HomeScreen> {
               colors: [NibrasColors.emerald, NibrasColors.emeraldDark],
             ),
           ),
-          child: SafeArea(
-            bottom: false,
-            child: _tab == 0 ? _home() : _comingSoon(),
+          child: CustomPaint(
+            painter: const GeometricPatternPainter(),
+            child: SafeArea(
+              bottom: false,
+              child: _tab == 0 ? _home() : _comingSoon(),
+            ),
           ),
         ),
         bottomNavigationBar: _BottomBar(
@@ -379,7 +382,7 @@ class _Header extends StatelessWidget {
                     color: NibrasColors.gold.withValues(alpha: 0.6), blurRadius: 18)
               ],
             ),
-            child: const Icon(Icons.light, color: NibrasColors.goldLight, size: 30),
+            child: const Icon(Icons.mosque, color: NibrasColors.goldLight, size: 30),
           ),
           ShaderMask(
             shaderCallback: (r) => goldGradient.createShader(r),
@@ -491,8 +494,19 @@ class _BottomBar extends StatelessWidget {
             child: InkWell(
               onTap: () => onTap(i),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Icon(_items[i].$1,
-                    color: i == index ? NibrasColors.goldLight : Colors.white70),
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 220),
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                  decoration: i == index
+                      ? BoxDecoration(
+                          gradient: goldGradient,
+                          borderRadius: BorderRadius.circular(16),
+                          boxShadow: depthShadow(tint: NibrasColors.gold, strength: 0.9),
+                        )
+                      : null,
+                  child: Icon(_items[i].$1,
+                      color: i == index ? NibrasColors.emeraldDark : Colors.white70),
+                ),
                 const SizedBox(height: 2),
                 Text(_items[i].$2,
                     textAlign: TextAlign.center,

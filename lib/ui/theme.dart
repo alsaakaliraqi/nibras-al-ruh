@@ -37,7 +37,8 @@ List<BoxShadow> depthShadow({Color tint = Colors.black, double strength = 1}) =>
           offset: const Offset(0, 2)),
     ];
 
-/// بطاقة بارزة بحافة ذهبية وظل سفلي
+/// بطاقة بارزة بطابع ثلاثي الأبعاد:
+/// ظل سفلي متعدد الطبقات + إضاءة علوية + حافة مشطوفة (فاتحة فوق، غامقة تحت) + ظل داخلي خفيف
 class DepthCard extends StatelessWidget {
   final Widget child;
   final Gradient gradient;
@@ -60,17 +61,105 @@ class DepthCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final r = BorderRadius.circular(radius);
     return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        gradient: gradient,
-        borderRadius: BorderRadius.circular(radius),
-        border: Border.all(color: borderColor, width: 1.2),
-        boxShadow: depthShadow(),
+      decoration: BoxDecoration(borderRadius: r, boxShadow: depthShadow()),
+      child: ClipRRect(
+        borderRadius: r,
+        child: Stack(children: [
+          // الجسم
+          Positioned.fill(child: DecoratedBox(decoration: BoxDecoration(gradient: gradient))),
+          // ظل داخلي سفلي (يعطي إحساس السُمك)
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: const [0.0, 0.55, 1.0],
+                  colors: [
+                    Colors.white.withValues(alpha: 0.38),
+                    Colors.white.withValues(alpha: 0.0),
+                    Colors.black.withValues(alpha: 0.14),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          // حافة مشطوفة: لمعة فوق وظل تحت
+          Positioned.fill(
+            child: IgnorePointer(
+              child: CustomPaint(painter: _BevelPainter(radius, borderColor)),
+            ),
+          ),
+          Padding(padding: padding, child: child),
+        ]),
       ),
-      child: child,
     );
   }
+}
+
+class _BevelPainter extends CustomPainter {
+  final double radius;
+  final Color border;
+  _BevelPainter(this.radius, this.border);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rr = RRect.fromRectAndRadius(
+        Offset.zero & size, Radius.circular(radius)).deflate(0.8);
+    // إطار ذهبي
+    canvas.drawRRect(rr, Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.4
+      ..color = border);
+    // لمعة علوية
+    canvas.drawRRect(rr.deflate(1.6), Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [
+          Colors.white.withValues(alpha: 0.85),
+          Colors.white.withValues(alpha: 0.0),
+          Colors.black.withValues(alpha: 0.18),
+        ],
+        stops: const [0.0, 0.5, 1.0],
+      ).createShader(Offset.zero & size));
+  }
+
+  @override
+  bool shouldRepaint(_BevelPainter old) =>
+      old.radius != radius || old.border != border;
+}
+
+/// نقوش هندسية (نجمة ثمانية) خفيفة جداً بالخلفية
+class GeometricPatternPainter extends CustomPainter {
+  const GeometricPatternPainter();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 0.8
+      ..color = NibrasColors.gold.withValues(alpha: 0.07);
+    const step = 56.0;
+    for (double y = 0; y < size.height + step; y += step) {
+      for (double x = 0; x < size.width + step; x += step) {
+        final c = Offset(x, y);
+        final a = Rect.fromCenter(center: c, width: 28, height: 28);
+        canvas.drawRect(a, p);
+        canvas.save();
+        canvas.translate(c.dx, c.dy);
+        canvas.rotate(0.785398);
+        canvas.drawRect(Rect.fromCenter(center: Offset.zero, width: 28, height: 28), p);
+        canvas.restore();
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 const goldGradient = LinearGradient(
