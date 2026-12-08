@@ -1,31 +1,30 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/hijri_calendar.dart';
 import '../engine/sistani_times.dart';
+import '../l10n/strings.dart';
+import 'compass.dart';
+import 'settings_screen.dart';
 import 'theme.dart';
 
-const _weekdays = ['الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت', 'الأحد'];
-const _gMonths = [
-  'كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران',
-  'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'
-];
-const _typeLabel = {
-  'wiladah': 'ولادة',
-  'shahadah': 'شهادة',
-  'wafat': 'وفاة',
-  'eid': 'عيد',
-};
-
-String fmtTime(DateTime? t) {
+String fmtTime(DateTime? t, S s) {
   if (t == null) return '--:--';
-  final l = t.toLocal().add(const Duration(seconds: 30));
-  final h12 = l.hour % 12 == 0 ? 12 : l.hour % 12;
+  final l = t.toLocal().add(const Duration(seconds: 30)); // تقريب لأقرب دقيقة
   final m = l.minute.toString().padLeft(2, '0');
-  return '$h12:$m ${l.hour < 12 ? 'ص' : 'م'}';
+  if (s.lang == 'de' || s.lang == 'tr') {
+    return '${l.hour.toString().padLeft(2, '0')}:$m';
+  }
+  final h12 = l.hour % 12 == 0 ? 12 : l.hour % 12;
+  final suffix = switch (s.lang) {
+    'ar' => l.hour < 12 ? 'ص' : 'م',
+    'fa' => l.hour < 12 ? 'ق.ظ' : 'ب.ظ',
+    'ckb' => l.hour < 12 ? 'پ.ن' : 'د.ن',
+    _ => l.hour < 12 ? 'AM' : 'PM',
+  };
+  return '$h12:$m $suffix';
 }
 
 String fmtCountdown(Duration d) {
@@ -42,7 +41,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   Position? _pos;
-  String? _locError;
+  String? _locErrorKey;
   HijriCalendar? _cal;
   Timer? _ticker;
   DateTime _now = DateTime.now();
@@ -64,94 +63,106 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _locate() async {
-    setState(() => _locError = null);
+    setState(() => _locErrorKey = null);
     try {
       if (!await Geolocator.isLocationServiceEnabled()) {
-        setState(() => _locError = 'خدمة الموقع مطفية. شغّلها من إعدادات الجهاز.');
+        setState(() => _locErrorKey = 'locOff');
         return;
       }
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) {
         perm = await Geolocator.requestPermission();
       }
-      if (perm == LocationPermission.denied || perm == LocationPermission.deniedForever) {
-        setState(() => _locError = 'نحتاج إذن الموقع حتى نحسب المواقيت والقبلة.');
+      if (perm == LocationPermission.denied ||
+          perm == LocationPermission.deniedForever) {
+        setState(() => _locErrorKey = 'locDenied');
         return;
       }
       final p = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(accuracy: LocationAccuracy.low));
       setState(() => _pos = p);
-    } catch (e) {
-      setState(() => _locError = 'تعذّر تحديد الموقع.');
+    } catch (_) {
+      setState(() => _locErrorKey = 'locFailed');
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.rtl,
-      child: Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [NibrasColors.emerald, NibrasColors.emeraldDark],
-            ),
-          ),
-          child: CustomPaint(
-            painter: const GeometricPatternPainter(),
-            child: SafeArea(
-              bottom: false,
-              child: _tab == 0 ? _home() : _comingSoon(),
-            ),
+    final s = S.of(context);
+    Widget body;
+    switch (_tab) {
+      case 0:
+        body = _home(s);
+      case 2:
+        body = _qiblaTab(s);
+      case 4:
+        body = const SettingsScreen();
+      default:
+        body = Center(
+            child: Text(s.t('soon'),
+                style: const TextStyle(color: NibrasColors.goldLight, fontSize: 22)));
+    }
+    return Scaffold(
+      body: Container(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [NibrasColors.emerald, NibrasColors.emeraldDark],
           ),
         ),
-        bottomNavigationBar: _BottomBar(
-          index: _tab,
-          onTap: (i) => setState(() => _tab = i),
+        child: CustomPaint(
+          painter: const GeometricPatternPainter(),
+          child: SafeArea(bottom: false, child: body),
         ),
+      ),
+      bottomNavigationBar: _BottomBar(
+        index: _tab,
+        labels: [
+          s.t('tabHome'),
+          s.t('tabCalendar'),
+          s.t('qibla'),
+          s.t('tabDuas'),
+          s.t('tabSettings'),
+        ],
+        onTap: (i) => setState(() => _tab = i),
       ),
     );
   }
 
-  Widget _comingSoon() => const Center(
-        child: Text('قريباً',
-            style: TextStyle(color: NibrasColors.goldLight, fontSize: 22)),
-      );
-
-  Widget _home() {
+  Widget _home(S s) {
     return RefreshIndicator(
       onRefresh: _locate,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          const _Header(),
+          _Header(sub: s.t('appSub')),
           const SizedBox(height: 14),
-          _calendarCard(),
+          _calendarCard(s),
           const SizedBox(height: 12),
-          _occasionBanner(),
+          _occasionBanner(s),
           const SizedBox(height: 14),
-          if (_pos == null) _locationState() else ..._prayerSection(),
+          if (_pos == null) _locationState(s) else ..._prayerSection(s),
         ],
       ),
     );
   }
 
   // ───────── التقويم ─────────
-  Widget _calendarCard() {
+  Widget _calendarCard(S s) {
     final h = _cal?.toHijri(_now);
     return DepthCard(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
       child: Column(children: [
-        Text(_weekdays[_now.weekday - 1],
-            style: const TextStyle(fontSize: 16, color: NibrasColors.charcoal)),
+        Text(s.weekday(_now.weekday),
+            style: const TextStyle(
+                fontSize: 17, fontWeight: FontWeight.w600, color: NibrasColors.charcoal)),
         const SizedBox(height: 4),
         Text(
-          h == null ? '—' : '${h.day} ${h.monthName} ${h.year} هـ',
+          h == null ? '—' : '${h.day} ${s.hMonth(h.month)} ${h.year} ${s.t('ah')}',
           textAlign: TextAlign.center,
           style: const TextStyle(
-              fontSize: 26, fontWeight: FontWeight.w800, color: NibrasColors.emerald),
+              fontSize: 27, fontWeight: FontWeight.w900, color: NibrasColors.emerald),
         ),
         if (h != null && !h.confirmed) ...[
           const SizedBox(height: 6),
@@ -159,25 +170,22 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
             decoration: BoxDecoration(
                 color: NibrasColors.emerald, borderRadius: BorderRadius.circular(20)),
-            child: const Text('متوقع',
-                style: TextStyle(color: Colors.white, fontSize: 12)),
+            child: Text(s.t('expected'),
+                style: const TextStyle(
+                    color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700)),
           ),
         ],
         const Divider(height: 22, color: Color(0x33C9A227)),
-        Text('${_now.day} ${_gMonths[_now.month - 1]} ${_now.year} م',
-            style: const TextStyle(fontSize: 16, color: NibrasColors.charcoal)),
+        Text('${_now.day} ${s.gMonth(_now.month)} ${_now.year}',
+            style: const TextStyle(
+                fontSize: 17, fontWeight: FontWeight.w600, color: NibrasColors.charcoal)),
       ]),
     );
   }
 
-  Widget _occasionBanner() {
+  Widget _occasionBanner(S s) {
     final up = _cal?.nextOccasion(_now);
     if (up == null) return const SizedBox.shrink();
-    final when = up.daysAway == 0
-        ? 'اليوم'
-        : up.daysAway == 1
-            ? 'غداً'
-            : 'بعد ${up.daysAway} أيام';
     return DepthCard(
       gradient: emeraldGradient,
       borderColor: NibrasColors.gold,
@@ -187,13 +195,19 @@ class _HomeScreenState extends State<HomeScreen> {
         const SizedBox(width: 10),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('$when · ${_typeLabel[up.event.type] ?? ''}',
-                style: const TextStyle(color: NibrasColors.goldLight, fontSize: 13)),
+            Text('${s.inDays(up.daysAway)} · ${s.t(up.event.type)}',
+                style: const TextStyle(
+                    color: NibrasColors.goldLight, fontSize: 13, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            Text(up.event.text,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: Colors.white, fontSize: 15)),
+            // نص المناسبة بالعربي (حتى تتوفر ترجمات معتمدة)
+            Directionality(
+              textDirection: TextDirection.rtl,
+              child: Text(up.event.text,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                      color: Colors.white, fontSize: 15, fontWeight: FontWeight.w600)),
+            ),
           ]),
         ),
       ]),
@@ -201,22 +215,22 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   // ───────── الموقع ─────────
-  Widget _locationState() => DepthCard(
+  Widget _locationState(S s) => DepthCard(
         child: Column(children: [
-          if (_locError == null) ...[
+          if (_locErrorKey == null) ...[
             const CircularProgressIndicator(color: NibrasColors.emerald),
             const SizedBox(height: 10),
-            const Text('جاري تحديد موقعك…'),
+            Text(s.t('locating')),
           ] else ...[
-            Text(_locError!, textAlign: TextAlign.center),
+            Text(s.t(_locErrorKey!), textAlign: TextAlign.center),
             const SizedBox(height: 10),
-            FilledButton(onPressed: _locate, child: const Text('إعادة المحاولة')),
+            FilledButton(onPressed: _locate, child: Text(s.t('retry'))),
           ],
         ]),
       );
 
   // ───────── المواقيت والقبلة ─────────
-  List<Widget> _prayerSection() {
+  List<Widget> _prayerSection(S s) {
     final lat = _pos!.latitude, lng = _pos!.longitude;
     const engine = SistaniEngine();
     final t = engine.compute(_now, lat, lng);
@@ -224,29 +238,27 @@ class _HomeScreenState extends State<HomeScreen> {
 
     // الصلاة القادمة: الفجر، الظهر، المغرب، وإلا فجر الغد
     final candidates = <(String, DateTime?)>[
-      ('الفجر', t.fajr),
-      ('الظهر', t.dhuhr),
-      ('المغرب', t.maghrib),
-      ('الفجر', tomorrow.fajr),
+      ('fajr', t.fajr),
+      ('dhuhr', t.dhuhr),
+      ('maghrib', t.maghrib),
+      ('fajr', tomorrow.fajr),
     ];
-    final next = candidates.firstWhere(
-        (c) => c.$2 != null && c.$2!.isAfter(_now),
-        orElse: () => ('الظهر', tomorrow.dhuhr));
+    final next = candidates.firstWhere((c) => c.$2 != null && c.$2!.isAfter(_now),
+        orElse: () => ('dhuhr', tomorrow.dhuhr));
 
     final rows = <(String, DateTime?, IconData)>[
-      ('الفجر', t.fajr, Icons.wb_twilight),
-      ('الشروق', t.sunrise, Icons.wb_sunny_outlined),
-      ('الظهر', t.dhuhr, Icons.wb_sunny),
-      ('الغروب', t.sunset, Icons.wb_twilight),
-      ('المغرب', t.maghrib, Icons.nights_stay_outlined),
-      ('منتصف الليل الشرعي', t.midnight, Icons.dark_mode_outlined),
+      ('fajr', t.fajr, Icons.wb_twilight),
+      ('sunrise', t.sunrise, Icons.wb_sunny_outlined),
+      ('dhuhr', t.dhuhr, Icons.wb_sunny),
+      ('sunset', t.sunset, Icons.wb_twilight),
+      ('maghrib', t.maghrib, Icons.nights_stay_outlined),
+      ('midnight', t.midnight, Icons.dark_mode_outlined),
     ];
 
     final qibla = SistaniEngine.qibla(lat, lng);
     final km = SistaniEngine.distanceToKaaba(lat, lng);
 
     return [
-      // بطاقة الصلاة القادمة
       DepthCard(
         gradient: goldGradient,
         borderColor: const Color(0xFFFFF1B8),
@@ -254,18 +266,21 @@ class _HomeScreenState extends State<HomeScreen> {
         child: Row(children: [
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('الصلاة القادمة',
-                  style: TextStyle(color: NibrasColors.emeraldDark, fontSize: 14)),
-              Text(next.$1,
+              Text(s.t('nextPrayer'),
+                  style: const TextStyle(
+                      color: NibrasColors.emeraldDark,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700)),
+              Text(s.t(next.$1),
                   style: const TextStyle(
                       color: NibrasColors.emeraldDark,
                       fontSize: 30,
                       fontWeight: FontWeight.w900)),
-              Text(fmtTime(next.$2),
+              Text(fmtTime(next.$2, s),
                   style: const TextStyle(
                       color: NibrasColors.emeraldDark,
                       fontSize: 18,
-                      fontWeight: FontWeight.w600)),
+                      fontWeight: FontWeight.w800)),
             ]),
           ),
           Container(
@@ -283,14 +298,13 @@ class _HomeScreenState extends State<HomeScreen> {
                   style: const TextStyle(
                       color: Colors.white,
                       fontSize: 18,
+                      fontWeight: FontWeight.w700,
                       fontFeatures: [FontFeature.tabularFigures()])),
             ]),
           ),
         ]),
       ),
       const SizedBox(height: 12),
-
-      // جدول المواقيت
       DepthCard(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         child: Column(children: [
@@ -306,67 +320,100 @@ class _HomeScreenState extends State<HomeScreen> {
                 Icon(rows[i].$3, color: NibrasColors.gold, size: 22),
                 const SizedBox(width: 10),
                 Expanded(
-                    child: Text(rows[i].$1,
+                    child: Text(s.t(rows[i].$1),
                         style: const TextStyle(
-                            fontSize: 16, color: NibrasColors.charcoal))),
-                Text(fmtTime(rows[i].$2),
+                            fontSize: 16,
+                            fontWeight: FontWeight.w600,
+                            color: NibrasColors.charcoal))),
+                Text(fmtTime(rows[i].$2, s),
                     style: const TextStyle(
                         fontSize: 18,
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w800,
                         color: NibrasColors.emerald)),
               ]),
             ),
-            if (i < rows.length - 1)
-              const Divider(height: 1, color: Color(0x22000000)),
+            if (i < rows.length - 1) const Divider(height: 1, color: Color(0x22000000)),
           ],
         ]),
       ),
       if (t.fajr == null)
-        const Padding(
-          padding: EdgeInsets.only(top: 8),
-          child: Text('لا يتحقق الفجر الصادق في هذه الليلة بحسب أفق مدينتك.',
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(s.t('noFajr'),
               textAlign: TextAlign.center,
-              style: TextStyle(color: NibrasColors.goldLight)),
+              style: const TextStyle(color: NibrasColors.goldLight)),
         ),
-      const Padding(
-        padding: EdgeInsets.symmetric(vertical: 8),
-        child: Text(
-          'وفق مركز البحوث الفلكية – مكتب سماحة السيد السيستاني (دام ظله)\nيستحسن الاحتياط بعض الدقائق لصلاة الصبح',
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Color(0xAAFFFFFF), fontSize: 11),
-        ),
+      Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(s.t('source'),
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: Color(0xAAFFFFFF), fontSize: 11)),
       ),
-
-      // بطاقة القبلة
-      DepthCard(
-        gradient: emeraldGradient,
-        borderColor: NibrasColors.gold,
-        child: Row(children: [
-          _CompassDial(degrees: qibla, size: 96),
-          const SizedBox(width: 16),
-          Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('القبلة',
-                  style: TextStyle(color: NibrasColors.goldLight, fontSize: 16)),
-              Text('${qibla.toStringAsFixed(1)}°',
-                  textDirection: TextDirection.ltr,
-                  style: const TextStyle(
-                      color: Colors.white, fontSize: 32, fontWeight: FontWeight.w800)),
-              Text('على بعد ${km.toStringAsFixed(0)} كم',
-                  style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 13)),
-              const Text('من الشمال الجغرافي',
-                  style: TextStyle(color: Color(0x99FFFFFF), fontSize: 11)),
-            ]),
-          ),
-        ]),
+      GestureDetector(
+        onTap: () => setState(() => _tab = 2),
+        child: DepthCard(
+          gradient: emeraldGradient,
+          borderColor: NibrasColors.gold,
+          child: Row(children: [
+            LiveQiblaCompass(qibla: qibla, lat: lat, lng: lng, size: 96),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(s.t('qibla'),
+                    style: const TextStyle(
+                        color: NibrasColors.goldLight,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700)),
+                Text('${qibla.toStringAsFixed(1)}°',
+                    textDirection: TextDirection.ltr,
+                    style: const TextStyle(
+                        color: Colors.white, fontSize: 32, fontWeight: FontWeight.w900)),
+                Text(s.t('distance', n: km.toStringAsFixed(0)),
+                    style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 13)),
+                Text(s.t('fromNorth'),
+                    style: const TextStyle(color: Color(0x99FFFFFF), fontSize: 11)),
+              ]),
+            ),
+          ]),
+        ),
       ),
     ];
+  }
+
+  // ───────── تبويب القبلة ─────────
+  Widget _qiblaTab(S s) {
+    if (_pos == null) {
+      return Center(
+          child: Padding(padding: const EdgeInsets.all(16), child: _locationState(s)));
+    }
+    final lat = _pos!.latitude, lng = _pos!.longitude;
+    final qibla = SistaniEngine.qibla(lat, lng);
+    final km = SistaniEngine.distanceToKaaba(lat, lng);
+    return LayoutBuilder(builder: (context, c) {
+      final size = (c.maxWidth < c.maxHeight ? c.maxWidth : c.maxHeight) * 0.72;
+      return Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(16),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(s.t('qibla'),
+                style: const TextStyle(
+                    color: NibrasColors.goldLight, fontSize: 26, fontWeight: FontWeight.w900)),
+            Text('${qibla.toStringAsFixed(1)}° · ${s.t('distance', n: km.toStringAsFixed(0))}',
+                style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 14)),
+            const SizedBox(height: 16),
+            LiveQiblaCompass(
+                qibla: qibla, lat: lat, lng: lng, size: size.clamp(200, 420), showGuidance: true),
+          ]),
+        ),
+      );
+    });
   }
 }
 
 // ───────── الترويسة ─────────
 class _Header extends StatelessWidget {
-  const _Header();
+  final String sub;
+  const _Header({required this.sub});
   @override
   Widget build(BuildContext context) {
     return Row(children: [
@@ -378,8 +425,7 @@ class _Header extends StatelessWidget {
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               boxShadow: [
-                BoxShadow(
-                    color: NibrasColors.gold.withValues(alpha: 0.6), blurRadius: 18)
+                BoxShadow(color: NibrasColors.gold.withValues(alpha: 0.6), blurRadius: 18)
               ],
             ),
             child: const Icon(Icons.mosque, color: NibrasColors.goldLight, size: 30),
@@ -387,11 +433,13 @@ class _Header extends StatelessWidget {
           ShaderMask(
             shaderCallback: (r) => goldGradient.createShader(r),
             child: const Text('نبراس الروح',
+                textDirection: TextDirection.rtl,
                 style: TextStyle(
-                    fontSize: 30, fontWeight: FontWeight.w900, color: Colors.white)),
+                    fontSize: 32, fontWeight: FontWeight.w900, color: Colors.white)),
           ),
-          const Text('Nibras Al-Ruh',
-              style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 12)),
+          Text(sub,
+              style: const TextStyle(
+                  color: Color(0xCCFFFFFF), fontSize: 12, fontWeight: FontWeight.w600)),
         ]),
       ),
       IconButton(
@@ -402,94 +450,32 @@ class _Header extends StatelessWidget {
   }
 }
 
-// ───────── قرص البوصلة (ثابت بالنسبة للشمال - البوصلة الحية لاحقاً) ─────────
-class _CompassDial extends StatelessWidget {
-  final double degrees;
-  final double size;
-  const _CompassDial({required this.degrees, required this.size});
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        gradient: goldGradient,
-        boxShadow: depthShadow(),
-      ),
-      padding: const EdgeInsets.all(5),
-      child: Container(
-        decoration: const BoxDecoration(
-          shape: BoxShape.circle,
-          gradient: RadialGradient(
-              colors: [NibrasColors.emeraldLight, NibrasColors.emeraldDark]),
-        ),
-        child: CustomPaint(painter: _NeedlePainter(degrees)),
-      ),
-    );
-  }
-}
-
-class _NeedlePainter extends CustomPainter {
-  final double degrees;
-  _NeedlePainter(this.degrees);
-  @override
-  void paint(Canvas canvas, Size s) {
-    final c = Offset(s.width / 2, s.height / 2);
-    final r = s.width / 2;
-    final tp = TextPainter(
-        text: const TextSpan(
-            text: 'N',
-            style: TextStyle(color: NibrasColors.goldLight, fontSize: 11)),
-        textDirection: TextDirection.ltr)
-      ..layout();
-    tp.paint(canvas, Offset(c.dx - tp.width / 2, 3));
-    canvas.save();
-    canvas.translate(c.dx, c.dy);
-    canvas.rotate(degrees * math.pi / 180);
-    final needle = Path()
-      ..moveTo(0, -r * 0.78)
-      ..lineTo(r * 0.12, 0)
-      ..lineTo(0, r * 0.18)
-      ..lineTo(-r * 0.12, 0)
-      ..close();
-    canvas.drawPath(needle, Paint()..shader = goldGradient.createShader(Rect.fromCircle(center: Offset.zero, radius: r)));
-    canvas.drawRect(Rect.fromCenter(center: Offset(0, -r * 0.82), width: 10, height: 10),
-        Paint()..color = Colors.black);
-    canvas.restore();
-    canvas.drawCircle(c, 4, Paint()..color = NibrasColors.goldLight);
-  }
-
-  @override
-  bool shouldRepaint(_NeedlePainter old) => old.degrees != degrees;
-}
-
 // ───────── الشريط السفلي ─────────
 class _BottomBar extends StatelessWidget {
   final int index;
+  final List<String> labels;
   final ValueChanged<int> onTap;
-  const _BottomBar({required this.index, required this.onTap});
+  const _BottomBar({required this.index, required this.labels, required this.onTap});
 
-  static const _items = [
-    (Icons.home_rounded, 'الرئيسية'),
-    (Icons.calendar_month, 'التقويم'),
-    (Icons.explore, 'القبلة'),
-    (Icons.menu_book, 'الأدعية والزيارات'),
-    (Icons.settings, 'الإعدادات'),
+  static const _icons = [
+    Icons.home_rounded,
+    Icons.calendar_month,
+    Icons.explore,
+    Icons.menu_book,
+    Icons.settings,
   ];
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).padding.bottom + 6, top: 6),
+      padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 6, top: 6),
       decoration: BoxDecoration(
         gradient: emeraldGradient,
         border: const Border(top: BorderSide(color: NibrasColors.gold, width: 1)),
         boxShadow: depthShadow(strength: 1.2),
       ),
       child: Row(children: [
-        for (var i = 0; i < _items.length; i++)
+        for (var i = 0; i < _icons.length; i++)
           Expanded(
             child: InkWell(
               onTap: () => onTap(i),
@@ -504,14 +490,17 @@ class _BottomBar extends StatelessWidget {
                           boxShadow: depthShadow(tint: NibrasColors.gold, strength: 0.9),
                         )
                       : null,
-                  child: Icon(_items[i].$1,
+                  child: Icon(_icons[i],
                       color: i == index ? NibrasColors.emeraldDark : Colors.white70),
                 ),
                 const SizedBox(height: 2),
-                Text(_items[i].$2,
+                Text(labels[i],
                     textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                         fontSize: 10.5,
+                        fontWeight: FontWeight.w700,
                         color: i == index ? NibrasColors.goldLight : Colors.white70)),
               ]),
             ),

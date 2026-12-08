@@ -15,6 +15,7 @@ class NibrasColors {
 class NibrasTheme {
   static ThemeData light() => ThemeData(
         useMaterial3: true,
+        fontFamily: 'Cairo',
         colorScheme: ColorScheme.fromSeed(
           seedColor: NibrasColors.emerald,
           primary: NibrasColors.emerald,
