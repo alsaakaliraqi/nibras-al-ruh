@@ -1,5 +1,6 @@
 // تنبيهات أوقات الصلاة: محلية بالكامل على الجهاز، بدون إنترنت وبدون أي سيرفر.
-// نجدول 10 أيام قدام (iOS يسمح بحد أقصى 64 تنبيه مجدول) ونعيد الجدولة كل ما ينفتح التطبيق.
+// نجدول 7 أيام قدام: أذان + تذكير تعقيب لثلاثة أوقات = 42 تنبيهاً كحد أقصى
+// (iOS يسمح بـ 64 تنبيهاً مجدولاً) ونعيد الجدولة كل ما ينفتح التطبيق.
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -46,7 +47,43 @@ class PrayerNotifications {
           presentSound: true, presentAlert: true, sound: 'adhan_$sound.wav'),
     );
   }
-  static const _daysAhead = 10;
+  static const _daysAhead = 7;
+
+  /// خيارات تأخير تذكير التعقيب بعد الأذان (بالدقائق)
+  static const taqibDelays = [10, 15, 20, 30];
+
+  /// عند الضغط على إشعار تعقيب: قسم التعقيب المطلوب فتحه (fajr/dhuhr/maghrib)
+  final ValueNotifier<String?> openTaqib = ValueNotifier(null);
+
+  void _onTap(NotificationResponse r) {
+    final p = r.payload;
+    if (p != null && p.startsWith('taqib:')) openTaqib.value = p.substring(6);
+  }
+
+  Future<bool> taqibEnabled() async =>
+      (await SharedPreferences.getInstance()).getBool('taqib_on') ?? false;
+
+  Future<int> taqibDelay() async =>
+      (await SharedPreferences.getInstance()).getInt('taqib_delay') ?? 15;
+
+  Future<void> setTaqib(bool on, String lang) async {
+    await (await SharedPreferences.getInstance()).setBool('taqib_on', on);
+    await reschedule(lang);
+  }
+
+  Future<void> setTaqibDelay(int minutes, String lang) async {
+    await (await SharedPreferences.getInstance()).setInt('taqib_delay', minutes);
+    await reschedule(lang);
+  }
+
+  /// تذكير التعقيب: إشعار هادئ بلا صوت أذان
+  static const _taqibDetails = NotificationDetails(
+    android: AndroidNotificationDetails('taqibat', 'Taqibat',
+        importance: Importance.defaultImportance,
+        priority: Priority.defaultPriority,
+        playSound: false),
+    iOS: DarwinNotificationDetails(presentAlert: true, presentSound: false),
+  );
 
   final _plugin = FlutterLocalNotificationsPlugin();
   bool _ready = false;
@@ -63,7 +100,12 @@ class PrayerNotifications {
           requestSoundPermission: false,
         ),
       ),
+      onDidReceiveNotificationResponse: _onTap,
     );
+    // إذا انفتح التطبيق بالضغط على إشعار وهو مسدود
+    final launch = await _plugin.getNotificationAppLaunchDetails();
+    final r = launch?.notificationResponse;
+    if ((launch?.didNotificationLaunchApp ?? false) && r != null) _onTap(r);
     _ready = true;
   }
 
@@ -108,7 +150,9 @@ class PrayerNotifications {
     final lat = p.getDouble('last_lat'), lng = p.getDouble('last_lng');
     if (lat == null || lng == null) return;
     final enabled = [for (final pr in prayers) if (p.getBool('notif_$pr') ?? false) pr];
-    if (enabled.isEmpty) return;
+    final taqibOn = p.getBool('taqib_on') ?? false;
+    final taqibAfter = Duration(minutes: p.getInt('taqib_delay') ?? 15);
+    if (enabled.isEmpty && !taqibOn) return;
 
     var mode = AndroidScheduleMode.exactAllowWhileIdle;
     if (defaultTargetPlatform == TargetPlatform.android) {
@@ -130,7 +174,26 @@ class PrayerNotifications {
       for (var i = 0; i < prayers.length; i++) {
         final pr = prayers[i];
         final at = times[pr];
-        if (!enabled.contains(pr) || at == null || !at.isAfter(now)) continue;
+        if (at == null) continue;
+        // تذكير التعقيب بعد الأذان بالمدة المختارة (الظهر يجمع العصر، والمغرب يجمع العشاء)
+        final tq = at.add(taqibAfter);
+        if (taqibOn && tq.isAfter(now)) {
+          final name = switch (pr) {
+            'dhuhr' => s.t('dhuhrAsr'),
+            'maghrib' => s.t('maghribIsha'),
+            _ => s.t('tq_$pr'),
+          };
+          await _plugin.zonedSchedule(
+            id: d * 10 + 5 + i,
+            scheduledDate: tz.TZDateTime.from(tq.toUtc(), tz.UTC),
+            notificationDetails: _taqibDetails,
+            androidScheduleMode: mode,
+            title: s.t('taqibNotifTitle', n: name),
+            body: s.t('taqibNotifBody'),
+            payload: 'taqib:$pr',
+          );
+        }
+        if (!enabled.contains(pr) || !at.isAfter(now)) continue;
         await _plugin.zonedSchedule(
           id: d * 10 + i,
           scheduledDate: tz.TZDateTime.from(at.toUtc(), tz.UTC),

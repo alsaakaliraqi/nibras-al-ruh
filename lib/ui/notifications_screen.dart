@@ -17,6 +17,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   final Map<String, bool> _enabled = {};
   String? _message;
   String _sound = 'alawi';
+  bool _taqib = false;
+  int _taqibDelay = 15;
   String? _playing;
   final _player = AudioPlayer();
 
@@ -59,6 +61,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
       _enabled[p] = await _notif.isEnabled(p);
     }
     _sound = await _notif.sound();
+    _taqib = await _notif.taqibEnabled();
+    _taqibDelay = await _notif.taqibDelay();
     if (mounted) setState(() {});
   }
 
@@ -126,6 +130,47 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       style: const TextStyle(
                           color: NibrasColors.goldLight, fontWeight: FontWeight.w700)),
                 ),
+              const SizedBox(height: 14),
+              // ───── تذكير التعقيب (مطفأ افتراضياً) ─────
+              DepthCard(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(children: [
+                  SwitchListTile(
+                    secondary: const Icon(Icons.volunteer_activism,
+                        color: NibrasColors.emerald),
+                    title: Text(s.t('taqibReminder'),
+                        style: const TextStyle(fontWeight: FontWeight.w800)),
+                    subtitle: Text(s.t('taqibReminderSub')),
+                    value: _taqib,
+                    activeThumbColor: NibrasColors.gold,
+                    onChanged: (v) async {
+                      setState(() => _message = null);
+                      if (v && !await _notif.requestPermission()) {
+                        setState(() => _message = s.t('notifDenied'));
+                        return;
+                      }
+                      await _notif.setTaqib(v, s.lang);
+                      setState(() => _taqib = v);
+                    },
+                  ),
+                  if (_taqib)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(12, 0, 12, 10),
+                      child: Wrap(spacing: 8, runSpacing: 6, children: [
+                        for (final m in PrayerNotifications.taqibDelays)
+                          ChoiceChip(
+                            label: Text(s.t('taqibDelay', n: '$m')),
+                            selected: _taqibDelay == m,
+                            selectedColor: NibrasColors.goldLight,
+                            onSelected: (_) async {
+                              await _notif.setTaqibDelay(m, s.lang);
+                              setState(() => _taqibDelay = m);
+                            },
+                          ),
+                      ]),
+                    ),
+                ]),
+              ),
               const SizedBox(height: 14),
               // ───── صوت الأذان ─────
               DepthCard(

@@ -10,6 +10,7 @@ import '../services/prayer_notifications.dart';
 import 'notifications_screen.dart';
 import 'prayer_view.dart';
 import 'sections.dart';
+import 'taqibat_screen.dart';
 import 'settings_screen.dart';
 import 'theme.dart';
 
@@ -32,6 +33,8 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
     HijriCalendar.load().then((c) => setState(() => _cal = c));
     Favorites.instance.load();
+    PrayerNotifications.instance.openTaqib.addListener(_openTaqib);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _openTaqib());
     _locate();
     _ticker = Timer.periodic(const Duration(seconds: 1),
         (_) => setState(() => _now = DateTime.now()));
@@ -40,7 +43,16 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     _ticker?.cancel();
+    PrayerNotifications.instance.openTaqib.removeListener(_openTaqib);
     super.dispose();
+  }
+
+  void _openTaqib() {
+    final id = PrayerNotifications.instance.openTaqib.value;
+    if (id == null || !mounted) return;
+    PrayerNotifications.instance.openTaqib.value = null;
+    Navigator.of(context).push(
+        MaterialPageRoute(builder: (_) => TaqibatScreen(initial: id)));
   }
 
   Future<void> _locate() async {

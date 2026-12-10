@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/strings.dart';
 import '../services/favorites.dart';
 import 'prayer_view.dart';
+import 'taqibat_screen.dart';
 import 'theme.dart';
 
 /// قسم من أقسام التطبيق
@@ -48,6 +49,7 @@ void openSection(BuildContext context, Section sec, LatLng? pos) {
     page = switch (sec.id) {
       'prayerTimes' => PrayerTimesPage(lat: pos!.lat, lng: pos.lng),
       'qibla' => QiblaPage(lat: pos!.lat, lng: pos.lng),
+      'taqibat' => const TaqibatScreen(),
       _ => _MessagePage(title: s.t(sec.titleKey), message: s.t('soon')),
     };
   }
