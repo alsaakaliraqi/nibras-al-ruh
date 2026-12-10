@@ -1,11 +1,20 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../l10n/locale_controller.dart';
 import '../l10n/strings.dart';
 import '../main.dart';
+import '../services/prayer_notifications.dart';
+import 'notifications_screen.dart';
 import 'theme.dart';
 
-class SettingsScreen extends StatelessWidget {
+class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
+  @override
+  State<SettingsScreen> createState() => _SettingsScreenState();
+}
+
+class _SettingsScreenState extends State<SettingsScreen> {
+  final _notif = PrayerNotifications.instance;
 
   @override
   Widget build(BuildContext context) {
@@ -19,6 +28,22 @@ class SettingsScreen extends StatelessWidget {
             style: const TextStyle(
                 color: NibrasColors.goldLight, fontSize: 26, fontWeight: FontWeight.w800)),
         const SizedBox(height: 16),
+
+        // ───── تنبيهات الأذان: شاشة مستقلة ─────
+        DepthCard(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: ListTile(
+            leading: const Icon(Icons.notifications_active, color: NibrasColors.emerald),
+            title: Text(s.t('notifications'),
+                style: const TextStyle(fontWeight: FontWeight.w800)),
+            trailing: Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const NotificationsScreen())),
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        // ───── اللغة ─────
         DepthCard(
           padding: const EdgeInsets.symmetric(vertical: 6),
           child: Column(children: [
@@ -28,9 +53,8 @@ class SettingsScreen extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w800)),
             ),
             const Divider(height: 1),
-            _option(context, null, s.t('deviceLang'), chosen == null),
-            for (final l in supportedLangs)
-              _option(context, l.code, l.nativeName, chosen == l.code),
+            _langOption(null, s.t('deviceLang'), chosen == null),
+            for (final l in supportedLangs) _langOption(l.code, l.nativeName, chosen == l.code),
           ]),
         ),
         if (s.lang != 'ar') ...[
@@ -39,17 +63,67 @@ class SettingsScreen extends StatelessWidget {
               textAlign: TextAlign.center,
               style: const TextStyle(color: Color(0xAAFFFFFF), fontSize: 12)),
         ],
+        const SizedBox(height: 14),
+
+        // ───── عن التطبيق + بصمة وزان ─────
+        DepthCard(
+          child: Column(children: [
+            Text(s.t('about'),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 6),
+            Text(s.t('aboutText'), textAlign: TextAlign.center),
+          ]),
+        ),
+        const SizedBox(height: 22),
+        const WizanSignature(),
       ],
     );
   }
 
-  Widget _option(BuildContext context, String? code, String label, bool selected) {
+  Widget _langOption(String? code, String label, bool selected) {
     return ListTile(
       title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
       trailing: selected
           ? const Icon(Icons.check_circle, color: NibrasColors.gold)
           : const Icon(Icons.circle_outlined, color: Colors.black26),
-      onTap: () => localeController.set(code),
+      onTap: () async {
+        await localeController.set(code);
+        final lang = LocaleController.resolveCode(code);
+        await _notif.reschedule(lang);
+      },
     );
+  }
+}
+
+/// بصمة وزان: الشعار الرسمي كما هو (بدون أي تعديل) مع الاسم
+class WizanSignature extends StatelessWidget {
+  const WizanSignature({super.key});
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return Column(children: [
+      Text(s.t('craftedBy'),
+          style: const TextStyle(color: Color(0xAAFFFFFF), fontSize: 12)),
+      const SizedBox(height: 8),
+      Row(mainAxisSize: MainAxisSize.min, textDirection: TextDirection.ltr, children: [
+        Image.asset('assets/branding/wizan-app-icon.png', width: 34, height: 34),
+        const SizedBox(width: 8),
+        const Text('Wizan',
+            style: TextStyle(
+                color: Colors.white,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 0.5)),
+      ]),
+      const SizedBox(height: 10),
+      const Text('م. أحمد كاظم آل كسار',
+          textDirection: TextDirection.rtl,
+          style: TextStyle(
+              color: NibrasColors.goldLight, fontSize: 16, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 2),
+      const Text('En. Ahmed Kadhim Kareem',
+          textDirection: TextDirection.ltr,
+          style: TextStyle(color: Color(0xCCFFFFFF), fontSize: 14, fontWeight: FontWeight.w600)),
+    ]);
   }
 }

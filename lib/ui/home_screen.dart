@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import '../data/hijri_calendar.dart';
 import '../engine/sistani_times.dart';
 import '../l10n/strings.dart';
+import '../services/prayer_notifications.dart';
 import 'compass.dart';
+import 'notifications_screen.dart';
 import 'settings_screen.dart';
 import 'theme.dart';
 
@@ -81,6 +83,8 @@ class _HomeScreenState extends State<HomeScreen> {
       final p = await Geolocator.getCurrentPosition(
           locationSettings: const LocationSettings(accuracy: LocationAccuracy.low));
       setState(() => _pos = p);
+      await PrayerNotifications.instance.saveLocation(p.latitude, p.longitude);
+      if (mounted) await PrayerNotifications.instance.reschedule(S.of(context).lang);
     } catch (_) {
       setState(() => _locErrorKey = 'locFailed');
     }
@@ -136,7 +140,10 @@ class _HomeScreenState extends State<HomeScreen> {
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
-          _Header(sub: s.t('appSub')),
+          _Header(
+              sub: s.t('appSub'),
+              onBell: () => Navigator.of(context).push(
+                  MaterialPageRoute(builder: (_) => const NotificationsScreen()))),
           const SizedBox(height: 14),
           _calendarCard(s),
           const SizedBox(height: 12),
@@ -413,7 +420,8 @@ class _HomeScreenState extends State<HomeScreen> {
 // ───────── الترويسة ─────────
 class _Header extends StatelessWidget {
   final String sub;
-  const _Header({required this.sub});
+  final VoidCallback onBell;
+  const _Header({required this.sub, required this.onBell});
   @override
   Widget build(BuildContext context) {
     return Row(children: [
@@ -432,7 +440,7 @@ class _Header extends StatelessWidget {
           ),
           ShaderMask(
             shaderCallback: (r) => goldGradient.createShader(r),
-            child: const Text('نبراس الروح',
+            child: const Text('نبراس المسلم',
                 textDirection: TextDirection.rtl,
                 style: TextStyle(
                     fontSize: 32, fontWeight: FontWeight.w900, color: Colors.white)),
@@ -443,7 +451,7 @@ class _Header extends StatelessWidget {
         ]),
       ),
       IconButton(
-        onPressed: () {},
+        onPressed: onBell,
         icon: const Icon(Icons.notifications_none, color: NibrasColors.goldLight),
       ),
     ]);

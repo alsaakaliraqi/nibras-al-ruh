@@ -24,6 +24,11 @@ class LocaleController extends ValueNotifier<Locale?> {
     value = code == null ? null : Locale(code);
   }
 
+  static String resolveCode(String? code) => resolve(
+          code == null ? null : Locale(code),
+          WidgetsBinding.instance.platformDispatcher.locales)
+      .languageCode;
+
   /// يحدد اللغة الفعلية: الاختيار اليدوي، وإلا لغة الجهاز إن كانت مدعومة، وإلا العربية
   static Locale resolve(Locale? chosen, List<Locale>? device) {
     if (chosen != null) return chosen;
@@ -32,23 +37,27 @@ class LocaleController extends ValueNotifier<Locale?> {
       if (code == 'ku') code = 'ckb';
       if (supportedLangs.any((l) => l.code == code)) return Locale(code);
     }
-    return const Locale('ar');
+    return const Locale(fallbackLang);
   }
 }
 
-/// الكردية (ckb) غير مدعومة بترجمات أدوات Flutter المدمجة، فنستخدم العربية لتلك الأدوات فقط
-class FallbackDelegate<T> extends LocalizationsDelegate<T> {
-  final LocalizationsDelegate<T> base;
+/// الكردية (ckb) غير مدعومة بترجمات أدوات Flutter المدمجة، فنستخدم العربية لتلك الأدوات فقط.
+/// نمرّر نوع الـ delegate الأصلي (type) حتى يلكاه Flutter بنفس المفتاح.
+class FallbackDelegate extends LocalizationsDelegate<dynamic> {
+  final LocalizationsDelegate<dynamic> base;
   const FallbackDelegate(this.base);
+
+  @override
+  Type get type => base.type;
 
   @override
   bool isSupported(Locale locale) =>
       locale.languageCode == 'ckb' || base.isSupported(locale);
 
   @override
-  Future<T> load(Locale locale) =>
+  Future<dynamic> load(Locale locale) =>
       base.load(locale.languageCode == 'ckb' ? const Locale('ar') : locale);
 
   @override
-  bool shouldReload(covariant LocalizationsDelegate<T> old) => false;
+  bool shouldReload(covariant LocalizationsDelegate<dynamic> old) => false;
 }

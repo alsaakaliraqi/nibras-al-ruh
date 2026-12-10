@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:nibras_al_ruh/engine/sistani_times.dart';
+import 'package:nibras_al_muslim/engine/sistani_times.dart';
 
 // مطابقة المحرك مع جدول مركز البحوث الفلكية (nojumi.org) - ذي قار، 8/12/2026، توقيت +3
 void main() {

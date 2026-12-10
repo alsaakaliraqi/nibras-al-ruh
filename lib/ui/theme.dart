@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// هوية نبراس الروح: أخضر زمردي + ذهبي + عاجي، بطابع ثلاثي الأبعاد (عمق وظلال)
+/// هوية نبراس المسلم: أخضر زمردي + ذهبي + عاجي، بطابع ثلاثي الأبعاد (عمق وظلال)
 class NibrasColors {
   static const emerald = Color(0xFF1F4E3D);
   static const emeraldDark = Color(0xFF143628);

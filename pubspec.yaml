@@ -1,4 +1,4 @@
-name: nibras_al_ruh
+name: nibras_al_muslim
 description: "A new Flutter project."
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
@@ -40,6 +40,9 @@ dependencies:
     sdk: flutter
   flutter_compass: ^0.8.1
   shared_preferences: ^2.5.6
+  flutter_local_notifications: ^23.0.4
+  timezone: ^0.11.2
+  audioplayers: ^6.8.1
 
 dev_dependencies:
   flutter_test:
@@ -59,6 +62,8 @@ dev_dependencies:
 flutter:
   assets:
     - assets/data/events_1448.json
+    - assets/branding/wizan-app-icon.png
+    - assets/audio/
   fonts:
     - family: Cairo
       fonts:
