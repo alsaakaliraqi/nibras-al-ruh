@@ -1,4 +1,4 @@
-package com.alsaakaliraqi.nibras_al_ruh
+package com.alsaakaliraqi.nibras_al_muslim
 
 import android.hardware.GeomagneticField
 import io.flutter.embedding.android.FlutterActivity
