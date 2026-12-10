@@ -206,10 +206,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 style: const TextStyle(
                     color: NibrasColors.goldLight, fontSize: 13, fontWeight: FontWeight.w700)),
             const SizedBox(height: 2),
-            // نص المناسبة بالعربي (حتى تتوفر ترجمات معتمدة)
+            // نص المناسبة بلغة التطبيق
             Directionality(
-              textDirection: TextDirection.rtl,
-              child: Text(up.event.text,
+              textDirection: s.rtl ? TextDirection.rtl : TextDirection.ltr,
+              child: Text(up.event.textFor(s.lang),
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(

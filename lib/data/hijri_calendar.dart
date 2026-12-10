@@ -15,9 +15,14 @@ class HijriMonth {
 
 class HijriEvent {
   final int month, day;
-  final String type, text;
+  final String type, text; // text = النص العربي الأصلي من كراس المكتب
   final bool riwaya;
-  HijriEvent(this.month, this.day, this.type, this.text, this.riwaya);
+  final Map<String, String> translations; // en, de, fa, tr, ckb
+  HijriEvent(this.month, this.day, this.type, this.text, this.riwaya,
+      [this.translations = const {}]);
+
+  /// النص بلغة التطبيق، وإذا ما متوفر يرجع للعربي
+  String textFor(String lang) => lang == 'ar' ? text : (translations[lang] ?? text);
 }
 
 class HijriDate {
@@ -48,10 +53,20 @@ class HijriCalendar {
           DateTime(s.year, s.month, s.day), m['expected_length'] as int,
           m['status'] == 'confirmed');
     }).toList();
-    final events = (j['events'] as List)
-        .map((e) => HijriEvent(e['month'] as int, e['day'] as int,
-            e['type'] as String, e['text'] as String, e['riwaya'] as bool))
-        .toList();
+    final i18n = jsonDecode(
+        await rootBundle.loadString('assets/data/events_1448_i18n.json')) as Map<String, dynamic>;
+    final list = j['events'] as List;
+    final events = [
+      for (var i = 0; i < list.length; i++)
+        HijriEvent(
+          list[i]['month'] as int,
+          list[i]['day'] as int,
+          list[i]['type'] as String,
+          list[i]['text'] as String,
+          list[i]['riwaya'] as bool,
+          (i18n['$i'] as Map<String, dynamic>?)?.cast<String, String>() ?? const {},
+        ),
+    ];
     return HijriCalendar(j['year'] as int, months, events);
   }
 

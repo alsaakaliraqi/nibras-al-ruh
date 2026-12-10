@@ -62,6 +62,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/data/events_1448.json
+    - assets/data/events_1448_i18n.json
     - assets/branding/wizan-app-icon.png
     - assets/audio/
   fonts:

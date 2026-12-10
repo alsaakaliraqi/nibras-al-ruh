@@ -57,12 +57,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
             for (final l in supportedLangs) _langOption(l.code, l.nativeName, chosen == l.code),
           ]),
         ),
-        if (s.lang != 'ar') ...[
-          const SizedBox(height: 12),
-          Text(s.t('eventsArabicNote'),
-              textAlign: TextAlign.center,
-              style: const TextStyle(color: Color(0xAAFFFFFF), fontSize: 12)),
-        ],
         const SizedBox(height: 14),
 
         // ───── عن التطبيق + بصمة وزان ─────
