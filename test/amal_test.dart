@@ -98,6 +98,16 @@ void main() {
     expect(hijja.forDay(30, 30)!.day.where((i) => i.isDua), isNotEmpty);
   });
 
+  test('محرم مكتمل: أول السنة، ليلة ويوم عاشوراء والزيارة', () {
+    final m = AmalMonth.parse(File('assets/data/amal/amal_01.json').readAsStringSync());
+    expect(m.month, 1);
+    expect(m.complete, isTrue);
+    expect(m.days[1]!.day.where((i) => i.isDua).single.repeat, 3);
+    final ashura = m.days[10]!.day.map((i) => i.text).join('\n');
+    expect(ashura.contains('السَّلامُ عَلَيكَ يا وارِثَ آدَمَ صَفوَةِ اللهِ'), isTrue);
+    expect(m.days[10]!.night.where((i) => i.isDua), isNotEmpty);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
