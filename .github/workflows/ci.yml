@@ -54,8 +54,12 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      # The runner's own user has no Android tools: they are fetched here.
+      # The runner's own user has no Android tools: they are fetched here. Only the
+      # platform tools: the action's default list asks for 'tools', which no longer
+      # exists (2026-12-11); Gradle fetches the rest during the build.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: 3.50.1
