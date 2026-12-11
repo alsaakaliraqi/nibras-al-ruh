@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:nibras_al_muslim/data/hijri_calendar.dart';
 import 'package:nibras_al_muslim/data/amal.dart';
 import 'package:nibras_al_muslim/l10n/locale_controller.dart';
 import 'package:nibras_al_muslim/ui/amal_screen.dart';
@@ -152,6 +153,29 @@ void main() {
     final z = m.days[3]!.day.where((i) => i.isDua).map((i) => i.text).join(' ');
     expect(z.contains('المَمنوعَةُ حَقُّها'), isTrue);
     expect(z.contains('وَأهلِ الأرَضينَ'), isTrue);
+  });
+
+  test('اليوم اللي بيه مناسبتان يعرض الولادة قبل الوفاة (١٥ شعبان)', () {
+    final cal = HijriCalendar(1448, [], [
+      HijriEvent(8, 15, 'wiladah', 'ولادة بقية الله الأعظم', false),
+      HijriEvent(8, 15, 'wafat', 'وفاة السفير الرابع', false),
+      HijriEvent(4, 10, 'wiladah', 'ولادة الإمام الحسن العسكري', false),
+      HijriEvent(4, 10, 'wafat', 'وفاة السيدة المعصومة', false),
+      HijriEvent(10, 15, 'wafat', 'وفاة عبد العظيم', false),
+      HijriEvent(10, 15, 'shahadah', 'شهادة حمزة', false),
+    ]);
+    final sh = cal.monthOccasions(8, 30)[15]!;
+    expect(sh.map((e) => e.type), ['wiladah', 'wafat']); // الاثنتان تظهران والولادة أولاً
+    expect(cal.monthOccasions(4, 30)[10]!.first.type, 'wiladah');
+    expect(cal.monthOccasions(10, 30)[15]!.map((e) => e.type), ['shahadah', 'wafat']);
+  });
+
+  test('مناسبة آخر الشهر تتبع طول الشهر الفعلي', () {
+    final cal = HijriCalendar(1448, [], [
+      HijriEvent(5, 30, 'wafat', 'وفاة السفير الثاني', false, const {}, true),
+    ]);
+    expect(cal.monthOccasions(5, 29)[29]!.single.type, 'wafat');
+    expect(cal.monthOccasions(5, 30)[30]!.single.type, 'wafat');
   });
 
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {

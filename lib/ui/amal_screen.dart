@@ -102,10 +102,7 @@ class _AmalMonthScreenState extends State<AmalMonthScreen> {
     final length = info?.length ?? 30;
     final today = cal.toHijri(DateTime.now());
     final todayDay = today?.month == widget.month ? today!.day : null;
-    final events = {
-      for (final e in cal.events)
-        if (e.month == widget.month && e.type != 'tarikhi') e.day: e,
-    };
+    final events = cal.monthOccasions(widget.month, length);
     return NibrasPage(
       title: '${s.hMonth(widget.month)} ${cal.year} ${s.t('ah')}',
       child: FutureBuilder<AmalMonth?>(
@@ -163,7 +160,7 @@ class _AmalMonthScreenState extends State<AmalMonthScreen> {
                   final d = i + 1;
                   final isToday = d == todayDay;
                   final hasAmal = amal?.forDay(d, length) != null;
-                  final event = events[d];
+                  final dayEvents = events[d] ?? const <HijriEvent>[];
                   return GestureDetector(
                     onTap: () => Navigator.of(context).push(MaterialPageRoute(
                         builder: (_) => AmalDayScreen(
@@ -171,7 +168,7 @@ class _AmalMonthScreenState extends State<AmalMonthScreen> {
                             day: d,
                             length: length,
                             amal: amal,
-                            event: event))),
+                            events: dayEvents))),
                     child: Container(
                       decoration: BoxDecoration(
                         gradient: isToday ? goldGradient : null,
@@ -199,7 +196,7 @@ class _AmalMonthScreenState extends State<AmalMonthScreen> {
                             Icon(Icons.star_rounded,
                                 size: 14,
                                 color: isToday ? NibrasColors.emeraldDark : NibrasColors.gold),
-                          if (event != null)
+                          if (dayEvents.isNotEmpty)
                             const Icon(Icons.auto_awesome, size: 13, color: Color(0xFF9A7A12)),
                         ]),
                       ]),
@@ -219,14 +216,14 @@ class _AmalMonthScreenState extends State<AmalMonthScreen> {
 class AmalDayScreen extends StatelessWidget {
   final int month, day, length;
   final AmalMonth? amal;
-  final HijriEvent? event;
+  final List<HijriEvent> events;
   const AmalDayScreen(
       {super.key,
       required this.month,
       required this.day,
       this.length = 30,
       this.amal,
-      this.event});
+      this.events = const []});
 
   @override
   Widget build(BuildContext context) {
@@ -239,18 +236,23 @@ class AmalDayScreen extends StatelessWidget {
     return AmalItemsScreen(
       title: '$day ${s.hMonth(month)}',
       sections: sections,
-      header: event == null
+      header: events.isEmpty
           ? null
           : DepthCard(
               gradient: emeraldGradient,
               borderColor: NibrasColors.gold,
-              child: Row(children: [
-                const Icon(Icons.auto_awesome, color: NibrasColors.goldLight),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: Text('${s.t(event!.type)} · ${event!.textFor(s.lang)}',
-                      style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
-                ),
+              child: Column(children: [
+                for (final (i, e) in events.indexed) ...[
+                  if (i > 0) const Divider(color: Color(0x55F3E2A0), height: 18),
+                  Row(children: [
+                    const Icon(Icons.auto_awesome, color: NibrasColors.goldLight),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text('${s.t(e.type)} · ${e.textFor(s.lang)}',
+                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700)),
+                    ),
+                  ]),
+                ],
               ]),
             ),
       emptyText: s.t('amNone'),
