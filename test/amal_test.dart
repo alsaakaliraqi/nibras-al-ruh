@@ -86,6 +86,18 @@ void main() {
     expect(qada.forDay(30, 30), isNotNull);
   });
 
+  test('ذو الحجة مكتمل: العشر الأوائل، يوم عرفة ودعاء الحسين، الغدير والمباهلة', () {
+    final hijja = AmalMonth.parse(File('assets/data/amal/amal_12.json').readAsStringSync());
+    expect(hijja.month, 12);
+    expect(hijja.complete, isTrue);
+    final arafa = hijja.days[9]!.day.map((i) => i.text).join('\n');
+    expect(arafa.contains('الحَمدُ للهِ الَّذي لَيسَ لِقَضائِهِ دافِعٌ'), isTrue);
+    expect(arafa.contains('إلهي أنا الفَقيرُ في غِنايَ'), isTrue);
+    expect(hijja.days[18]!.day.where((i) => i.isDua).length, greaterThanOrEqualTo(5));
+    expect(hijja.days[24]!.day.where((i) => i.isDua), isNotEmpty);
+    expect(hijja.forDay(30, 30)!.day.where((i) => i.isDua), isNotEmpty);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
