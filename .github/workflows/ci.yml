@@ -1,0 +1,81 @@
+name: ci
+# A run started by hand carries the name of its stage, so whoever reads the list knows
+# what it checks.
+run-name: ${{ inputs.stage || github.ref_name }}
+# As in wizan-risala: work is pushed to a branch of its own and checked once, through its
+# pull request into main; main is checked again after each merge. A push to a working
+# branch alone starts nothing.
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'ROADMAP.md']
+  pull_request:
+    branches: [main]
+    paths-ignore: ['README.md', 'ROADMAP.md']
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: 'What this run checks, shown as its name'
+        type: string
+        default: ''
+
+# A newer push to a pull request stops its older run; each merge into main is checked
+# to the end.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('{0}-{1}', github.ref, github.sha) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  test:
+    # On the HP in the Owner's office, under its own user without sudo (2026-12-11).
+    # This repository is public: a pull request from a fork never runs on our machines.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, nibras-linux]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze
+      - run: flutter test
+  android-build:
+    # On the HP in the Owner's office, under its own user without sudo (2026-12-11).
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, nibras-linux]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      # The runner's own user has no Android tools: they are fetched here.
+      - uses: android-actions/setup-android@v3
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter build apk --debug
+  ios-build:
+    # On the Owner's Mac, under the wizanrunner user (2026-12-11). If the Mac is asleep,
+    # the job waits for it instead of being skipped.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: [self-hosted, nibras-mac]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.1
+          channel: stable
+          cache: false
+      - run: xcodebuild -version
+      - run: flutter pub get
+      - run: flutter build ios --no-codesign --debug
