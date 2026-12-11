@@ -144,6 +144,16 @@ void main() {
     expect(m.days[15]!.day.single.text.contains('البصرة'), isTrue);
   });
 
+  test('جمادى الآخرة مكتمل: صلاة الشهر وزيارة الزهراء يوم الثالث', () {
+    final m = AmalMonth.parse(File('assets/data/amal/amal_06.json').readAsStringSync());
+    expect(m.month, 6);
+    expect(m.complete, isTrue);
+    expect(m.general.where((i) => i.isDua).map((i) => i.repeat), [70, 70, 3, 3]);
+    final z = m.days[3]!.day.where((i) => i.isDua).map((i) => i.text).join(' ');
+    expect(z.contains('المَمنوعَةُ حَقُّها'), isTrue);
+    expect(z.contains('وَأهلِ الأرَضينَ'), isTrue);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
