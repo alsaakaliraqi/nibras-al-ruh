@@ -136,6 +136,14 @@ void main() {
     expect(m.days[10]!.day.single.text.contains('العسكري'), isTrue);
   });
 
+  test('جمادى الأولى مكتمل: أيام الزهراء والنصف', () {
+    final m = AmalMonth.parse(File('assets/data/amal/amal_05.json').readAsStringSync());
+    expect(m.month, 5);
+    expect(m.complete, isTrue);
+    expect(m.days[13]!.day.single.text.contains('فاطمة الزهراء'), isTrue);
+    expect(m.days[15]!.day.single.text.contains('البصرة'), isTrue);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
