@@ -65,6 +65,17 @@ void main() {
     expect(json.encode([for (final i in ramadan.general) i.text]).contains('‌'), isFalse);
   });
 
+  test('شوال مكتمل: ليلة العيد ويومه مع قنوت صلاة العيد', () {
+    final shawwal = AmalMonth.parse(File('assets/data/amal/amal_10.json').readAsStringSync());
+    expect(shawwal.month, 10);
+    expect(shawwal.complete, isTrue);
+    expect(shawwal.days[1]!.night.where((i) => i.isDua).length, greaterThanOrEqualTo(8));
+    final day = shawwal.days[1]!.day.map((i) => i.text).join('\n');
+    expect(day.contains('اللَّهُمَّ أهلَ الكِبرياءِ وَالعَظَمَةِ'), isTrue);
+    expect(day.contains('وَشَرَفَاً'), isFalse);
+    expect(shawwal.days[25]!.day, isNotEmpty);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),

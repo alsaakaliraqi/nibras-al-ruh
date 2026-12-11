@@ -20,7 +20,7 @@ class AmalMonth {
   const AmalMonth(this.month, this.complete, this.general, this.days);
 
   /// الأشهر التي أُضيفت أعمالها حتى الآن
-  static const available = [7, 8, 9];
+  static const available = [7, 8, 9, 10];
 
   /// مفتاح «آخر يوم من الشهر» في ملف البيانات ("last")
   static const lastDay = 0;
