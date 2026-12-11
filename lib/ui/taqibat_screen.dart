@@ -129,7 +129,15 @@ class DuaCard extends StatelessWidget {
   final TaqibItem item;
   final int count;
   final ValueChanged<int> onCount;
-  const DuaCard({super.key, required this.item, required this.count, required this.onCount});
+
+  /// تكبير/تصغير نص الدعاء (1 = الحجم الافتراضي)
+  final double scale;
+  const DuaCard(
+      {super.key,
+      required this.item,
+      required this.count,
+      required this.onCount,
+      this.scale = 1});
 
   @override
   Widget build(BuildContext context) {
@@ -179,9 +187,9 @@ class DuaCard extends StatelessWidget {
           textDirection: TextDirection.rtl,
           child: Text(item.text,
               textAlign: TextAlign.start,
-              style: const TextStyle(
+              style: TextStyle(
                   fontFamily: 'Amiri',
-                  fontSize: 22,
+                  fontSize: 22 * scale,
                   height: 1.9,
                   color: NibrasColors.charcoal)),
         ),
@@ -254,15 +262,18 @@ class NoteCard extends StatelessWidget {
 
   /// false: يظهر النص مباشرة بلا طيّ (لأعمال الأيام حيث الملاحظة هي العمل نفسه)
   final bool collapsible;
-  const NoteCard({super.key, required this.text, this.collapsible = true});
+
+  /// تكبير/تصغير النص (1 = الحجم الافتراضي)
+  final double scale;
+  const NoteCard({super.key, required this.text, this.collapsible = true, this.scale = 1});
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     final body = Directionality(
       textDirection: TextDirection.rtl,
       child: Text(text,
-          style: const TextStyle(
-              fontFamily: 'Amiri', fontSize: 17, height: 1.8, color: Colors.white)),
+          style: TextStyle(
+              fontFamily: 'Amiri', fontSize: 17 * scale, height: 1.8, color: Colors.white)),
     );
     if (!collapsible) {
       return Container(

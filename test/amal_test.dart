@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -30,6 +31,18 @@ void main() {
     expect(rajab.forDay(30, 30), isNotNull);
     expect(rajab.forDay(29, 29), isNotNull);
     expect(rajab.forDay(29, 30), isNull);
+  });
+
+  test('شعبان مكتمل: المناجاة الشعبانية، ليلة النصف، ودعاء آخر ليلة', () {
+    final shaban = AmalMonth.parse(File('assets/data/amal/amal_08.json').readAsStringSync());
+    expect(shaban.month, 8);
+    expect(shaban.complete, isTrue);
+    final general = shaban.general.map((i) => i.text).join('\n');
+    expect(general.contains('وَاسمَع نِدائي إذا نادَيتُكَ'), isTrue);
+    expect(shaban.days[15]!.night.where((i) => i.isDua).length, greaterThanOrEqualTo(8));
+    expect(shaban.days[3]!.day.where((i) => i.isDua).length, 2);
+    expect(shaban.forDay(29, 29)!.night.where((i) => i.isDua), isNotEmpty);
+    expect(json.encode([for (final i in shaban.general) i.text]).contains('‌'), isFalse);
   });
 
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {

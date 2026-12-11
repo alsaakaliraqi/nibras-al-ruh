@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/amal.dart';
 import '../data/hijri_calendar.dart';
@@ -195,7 +196,9 @@ class _AmalMonthScreenState extends State<AmalMonthScreen> {
                                   color: NibrasColors.emeraldDark)),
                         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                           if (hasAmal)
-                            const Icon(Icons.menu_book, size: 13, color: Color(0xFF9A7A12)),
+                            Icon(Icons.star_rounded,
+                                size: 14,
+                                color: isToday ? NibrasColors.emeraldDark : NibrasColors.gold),
                           if (event != null)
                             const Icon(Icons.auto_awesome, size: 13, color: Color(0xFF9A7A12)),
                         ]),
@@ -270,11 +273,42 @@ class AmalItemsScreen extends StatefulWidget {
 class _AmalItemsScreenState extends State<AmalItemsScreen> {
   final Map<String, int> _counts = {};
 
+  /// حجم نص الأدعية والملاحظات، محفوظ بين الجلسات
+  static const _scaleKey = 'amal_text_scale';
+  double _scale = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((p) {
+      if (mounted) setState(() => _scale = p.getDouble(_scaleKey) ?? 1);
+    });
+  }
+
+  Future<void> _setScale(double v) async {
+    setState(() => _scale = (v * 10).round().clamp(7, 18) / 10);
+    (await SharedPreferences.getInstance()).setDouble(_scaleKey, _scale);
+  }
+
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
     return NibrasPage(
       title: widget.title,
+      actions: widget.sections.isEmpty
+          ? null
+          : [
+              IconButton(
+                tooltip: s.t('qFontSize'),
+                icon: const Icon(Icons.text_decrease, color: NibrasColors.goldLight),
+                onPressed: _scale <= 0.7 ? null : () => _setScale(_scale - 0.1),
+              ),
+              IconButton(
+                tooltip: s.t('qFontSize'),
+                icon: const Icon(Icons.text_increase, color: NibrasColors.goldLight),
+                onPressed: _scale >= 1.8 ? null : () => _setScale(_scale + 0.1),
+              ),
+            ],
       child: ListView(
         padding: const EdgeInsets.fromLTRB(14, 14, 14, 28),
         children: [
@@ -319,8 +353,10 @@ class _AmalItemsScreenState extends State<AmalItemsScreen> {
                       item: widget.sections[si].$2[i],
                       count: _counts['$si:$i'] ?? 0,
                       onCount: (v) => setState(() => _counts['$si:$i'] = v),
+                      scale: _scale,
                     )
-                  : NoteCard(text: widget.sections[si].$2[i].text, collapsible: false),
+                  : NoteCard(
+                      text: widget.sections[si].$2[i].text, collapsible: false, scale: _scale),
               const SizedBox(height: 12),
             ],
           ],
