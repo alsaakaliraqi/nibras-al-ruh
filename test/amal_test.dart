@@ -119,6 +119,15 @@ void main() {
     expect(m.forDay(29, 29)!.day, isNotEmpty);
   });
 
+  test('ربيع الأول مكتمل: الهجرة والمولد النبوي وأعمال السابع عشر', () {
+    final m = AmalMonth.parse(File('assets/data/amal/amal_03.json').readAsStringSync());
+    expect(m.month, 3);
+    expect(m.complete, isTrue);
+    expect(m.days.keys, containsAll([1, 8, 9, 12, 14, 17]));
+    expect(m.days[17]!.night, isNotEmpty);
+    expect(m.days[17]!.day.length, greaterThanOrEqualTo(8));
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
