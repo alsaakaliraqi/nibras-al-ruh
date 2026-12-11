@@ -108,6 +108,17 @@ void main() {
     expect(m.days[10]!.night.where((i) => i.isDua), isNotEmpty);
   });
 
+  test('صفر مكتمل: دعاء الشهر عشر مرات وأيامه حتى آخر يوم', () {
+    final m = AmalMonth.parse(File('assets/data/amal/amal_02.json').readAsStringSync());
+    expect(m.month, 2);
+    expect(m.complete, isTrue);
+    final d = m.general.where((i) => i.isDua).single;
+    expect(d.repeat, 10);
+    expect(d.text.contains('يا مُفضِلُ'), isTrue);
+    expect(d.text.contains('وَنَجَّيناهُ'), isTrue);
+    expect(m.forDay(29, 29)!.day, isNotEmpty);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
