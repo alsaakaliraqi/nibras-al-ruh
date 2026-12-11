@@ -76,6 +76,16 @@ void main() {
     expect(shawwal.days[25]!.day, isNotEmpty);
   });
 
+  test('ذو القعدة مكتمل: صلاة الأحد، ليلة ويوم دحو الأرض، وآخر الشهر', () {
+    final qada = AmalMonth.parse(File('assets/data/amal/amal_11.json').readAsStringSync());
+    expect(qada.month, 11);
+    expect(qada.complete, isTrue);
+    expect(qada.general.where((i) => i.isDua).length, 2);
+    final d25 = qada.days[25]!.day.map((i) => i.text).join('\n');
+    expect(d25.contains('اللهُمَّ داحِيَ الكَعبَةِ'), isTrue);
+    expect(qada.forDay(30, 30), isNotNull);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
