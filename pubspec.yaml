@@ -43,6 +43,7 @@ dependencies:
   flutter_local_notifications: ^23.0.4
   timezone: ^0.11.2
   audioplayers: ^6.8.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
@@ -64,6 +65,8 @@ flutter:
     - assets/data/events_1448.json
     - assets/data/events_1448_i18n.json
     - assets/data/taqibat.json
+    - assets/quran/quran-uthmani.txt
+    - assets/quran/quran-data.xml
     - assets/branding/wizan-app-icon.png
     - assets/audio/
   fonts:
@@ -83,6 +86,9 @@ flutter:
         - asset: assets/fonts/amiri/Amiri-Regular.ttf
         - asset: assets/fonts/amiri/Amiri-Bold.ttf
           weight: 700
+    - family: AmiriQuran
+      fonts:
+        - asset: assets/fonts/amiri/AmiriQuran.ttf
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

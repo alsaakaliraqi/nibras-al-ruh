@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../l10n/locale_controller.dart';
 import '../l10n/strings.dart';
@@ -66,6 +67,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             Text(s.t('aboutText'), textAlign: TextAlign.center),
+          ]),
+        ),
+        const SizedBox(height: 14),
+
+        // ───── المصادر وتراخيصها ─────
+        DepthCard(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Text(s.t('srcTitle'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+            const SizedBox(height: 8),
+            Text(s.t('srcQuran')),
+            // شرط مشروع Tanzil: رابط إلى tanzil.net ليتابع المستخدم التحديثات
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                icon: const Icon(Icons.open_in_new, size: 18),
+                label: const Text('tanzil.net', textDirection: TextDirection.ltr),
+                onPressed: () => launchUrl(Uri.parse('https://tanzil.net'),
+                    mode: LaunchMode.externalApplication),
+              ),
+            ),
+            Text(s.t('srcFont')),
+            const SizedBox(height: 6),
+            Text(s.t('tqSource')),
           ]),
         ),
         const SizedBox(height: 22),

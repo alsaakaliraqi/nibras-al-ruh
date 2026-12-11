@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../l10n/strings.dart';
 import '../services/favorites.dart';
 import 'prayer_view.dart';
+import 'khatma_screen.dart';
+import 'quran_screen.dart';
+import '../data/quran.dart';
 import 'taqibat_screen.dart';
 import 'theme.dart';
 
@@ -19,6 +22,8 @@ class Section {
 
 /// الأقسام بالترتيب المعتمد
 const sections = <Section>[
+  Section('quran', 'secQuran', Icons.auto_stories),
+  Section('khatmat', 'secKhatmat', Icons.checklist_rtl),
   Section('prayerTimes', 'secPrayerTimes', Icons.access_time_filled, needsLocation: true),
   Section('ziyarat', 'secZiyarat', Icons.mosque),
   Section('duas', 'secDuas', Icons.menu_book),
@@ -26,7 +31,6 @@ const sections = <Section>[
   Section('taqibat', 'secTaqibat', Icons.volunteer_activism),
   Section('qibla', 'secQibla', Icons.explore, needsLocation: true),
   Section('calendar', 'secCalendar', Icons.calendar_month),
-  Section('quran', 'secQuran', Icons.auto_stories),
   Section('amal', 'secAmal', Icons.nights_stay),
 ];
 
@@ -50,6 +54,8 @@ void openSection(BuildContext context, Section sec, LatLng? pos) {
       'prayerTimes' => PrayerTimesPage(lat: pos!.lat, lng: pos.lng),
       'qibla' => QiblaPage(lat: pos!.lat, lng: pos.lng),
       'taqibat' => const TaqibatScreen(),
+      'quran' => const QuranScreen(),
+      'khatmat' => const KhatmaScreen(),
       _ => _MessagePage(title: s.t(sec.titleKey), message: s.t('soon')),
     };
   }
@@ -185,10 +191,15 @@ class FavoritesScreen extends StatelessWidget {
         final items = [
           for (final id in Favorites.instance.ids) ?sectionByFavId(id),
         ];
+        // السور المضافة من صفحة القراءة
+        final suras = [
+          for (final id in Favorites.instance.ids)
+            if (id.startsWith('quran:')) ?int.tryParse(id.substring(6)),
+        ];
         return Column(children: [
           TabTitle(s.t('tabFavorites')),
           Expanded(
-            child: items.isEmpty
+            child: items.isEmpty && suras.isEmpty
                 ? Center(
                     child: Padding(
                       padding: const EdgeInsets.all(24),
@@ -211,7 +222,10 @@ class FavoritesScreen extends StatelessWidget {
                       ),
                     ),
                   )
-                : SectionGrid(items: items, pos: pos),
+                : Column(children: [
+                    if (suras.isNotEmpty) _FavoriteSuras(suras: suras),
+                    Expanded(child: SectionGrid(items: items, pos: pos)),
+                  ]),
           ),
         ]);
       },
@@ -235,4 +249,40 @@ class _MessagePage extends StatelessWidget {
           ),
         ),
       );
+}
+
+/// شريط السور المفضلة: اضغط على السورة لفتحها
+class _FavoriteSuras extends StatelessWidget {
+  final List<int> suras;
+  const _FavoriteSuras({required this.suras});
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<Quran>(
+      future: Quran.load(),
+      builder: (context, snap) {
+        if (!snap.hasData) return const SizedBox(height: 8);
+        return SizedBox(
+          height: 64,
+          child: ListView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+            children: [
+              for (final n in suras)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(end: 10),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.auto_stories, color: NibrasColors.emerald, size: 18),
+                    label: Text(snap.data!.suras[n - 1].title,
+                        style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 18)),
+                    backgroundColor: const Color(0xFFFFFDF7),
+                    onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(builder: (_) => SuraScreen(sura: n))),
+                  ),
+                ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

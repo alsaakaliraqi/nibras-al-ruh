@@ -16,10 +16,10 @@ Widget _app(String code, Widget home) => MaterialApp(
 
 // يتأكد إن الأقسام التسعة والمفضلة تنبني بكل اللغات، وإن الإضافة للمفضلة تشتغل
 void main() {
-  test('الأقسام تسعة وبالترتيب المعتمد', () {
+  test('الأقسام عشرة وبالترتيب المعتمد (القرآن أولاً ثم الختمات)', () {
     expect(sections.map((e) => e.id).toList(), [
-      'prayerTimes', 'ziyarat', 'duas', 'tasbih', 'taqibat',
-      'qibla', 'calendar', 'quran', 'amal',
+      'quran', 'khatmat', 'prayerTimes', 'ziyarat', 'duas', 'tasbih', 'taqibat',
+      'qibla', 'calendar', 'amal',
     ]);
   });
 
