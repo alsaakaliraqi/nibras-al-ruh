@@ -128,6 +128,14 @@ void main() {
     expect(m.days[17]!.day.length, greaterThanOrEqualTo(8));
   });
 
+  test('ربيع الثاني مكتمل: غرة الشهر ومولد العسكري', () {
+    final m = AmalMonth.parse(File('assets/data/amal/amal_04.json').readAsStringSync());
+    expect(m.month, 4);
+    expect(m.complete, isTrue);
+    expect(m.general, isNotEmpty);
+    expect(m.days[10]!.day.single.text.contains('العسكري'), isTrue);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),
