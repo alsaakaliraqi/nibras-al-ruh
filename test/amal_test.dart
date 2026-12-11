@@ -45,6 +45,26 @@ void main() {
     expect(json.encode([for (final i in shaban.general) i.text]).contains('‌'), isFalse);
   });
 
+  test('رمضان مكتمل: الافتتاح وأبو حمزة، ليالي القدر، دعاء كل يوم، وآخر ليلة تُدمج مع يومها', () {
+    final ramadan = AmalMonth.parse(File('assets/data/amal/amal_09.json').readAsStringSync());
+    expect(ramadan.month, 9);
+    expect(ramadan.complete, isTrue);
+    final general = ramadan.general.map((i) => i.text).join('\n');
+    expect(general.contains('اللهُمَّ إنّي أفتَتِحُ الثَّناءَ بِحَمدِكَ'), isTrue);
+    expect(general.contains('إلهي لا تُؤدِّبني بِعُقوبَتِكَ'), isTrue);
+    for (var d = 1; d <= 30; d++) {
+      expect(ramadan.days[d]!.day.where((i) => i.isDua), isNotEmpty, reason: 'day $d');
+    }
+    expect(ramadan.days[19]!.night.where((i) => i.isDua).length, greaterThanOrEqualTo(20));
+    expect(ramadan.days[23]!.night.where((i) => i.isDua).length, greaterThanOrEqualTo(5));
+    final d30 = ramadan.forDay(30, 30)!;
+    expect(d30.night.length, greaterThan(ramadan.days[30]!.night.length));
+    final d29 = ramadan.forDay(29, 29)!;
+    expect(d29.night.length, greaterThan(ramadan.days[29]!.night.length));
+    expect(ramadan.forDay(29, 30)!.night.length, ramadan.days[29]!.night.length);
+    expect(json.encode([for (final i in ramadan.general) i.text]).contains('‌'), isFalse);
+  });
+
   test('تصحيحات الطبعة المطبوعة باقية في النص', () {
     final all = [
       for (final d in rajab.days.values) ...[...d.night, ...d.day].map((i) => i.text),

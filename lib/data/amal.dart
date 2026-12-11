@@ -20,13 +20,18 @@ class AmalMonth {
   const AmalMonth(this.month, this.complete, this.general, this.days);
 
   /// الأشهر التي أُضيفت أعمالها حتى الآن
-  static const available = [7, 8];
+  static const available = [7, 8, 9];
 
   /// مفتاح «آخر يوم من الشهر» في ملف البيانات ("last")
   static const lastDay = 0;
 
   /// أعمال اليوم [d]، مع «آخر يوم» حين يكون [d] آخر أيام الشهر ([length])
-  AmalDay? forDay(int d, int length) => days[d] ?? (d == length ? days[lastDay] : null);
+  AmalDay? forDay(int d, int length) {
+    final own = days[d];
+    final last = d == length ? days[lastDay] : null;
+    if (own == null || last == null) return own ?? last;
+    return AmalDay([...own.night, ...last.night], [...own.day, ...last.day]);
+  }
 
   static final _cache = <int, AmalMonth>{};
 
