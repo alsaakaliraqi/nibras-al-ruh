@@ -108,12 +108,12 @@ class _TaqibatScreenState extends State<TaqibatScreen> {
           ),
         for (var i = 0; i < sec.items.length; i++) ...[
           sec.items[i].isDua
-              ? _DuaCard(
+              ? DuaCard(
                   item: sec.items[i],
                   count: _counts['${sec.id}:$i'] ?? 0,
                   onCount: (v) => setState(() => _counts['${sec.id}:$i'] = v),
                 )
-              : _NoteCard(text: sec.items[i].text),
+              : NoteCard(text: sec.items[i].text),
           const SizedBox(height: 12),
         ],
         Text(s.t('tqSource'),
@@ -125,11 +125,11 @@ class _TaqibatScreenState extends State<TaqibatScreen> {
 }
 
 /// بطاقة دعاء: التعليمة فوق، النص العربي بخط أميري، وعدّاد إذا كان للدعاء تكرار
-class _DuaCard extends StatelessWidget {
+class DuaCard extends StatelessWidget {
   final TaqibItem item;
   final int count;
   final ValueChanged<int> onCount;
-  const _DuaCard({required this.item, required this.count, required this.onCount});
+  const DuaCard({super.key, required this.item, required this.count, required this.onCount});
 
   @override
   Widget build(BuildContext context) {
@@ -249,12 +249,33 @@ class _DuaCard extends StatelessWidget {
 }
 
 /// ملاحظة (رواية أو طريقة أداء) تنفتح وتنسد حتى لا تزحم الصفحة
-class _NoteCard extends StatelessWidget {
+class NoteCard extends StatelessWidget {
   final String text;
-  const _NoteCard({required this.text});
+
+  /// false: يظهر النص مباشرة بلا طيّ (لأعمال الأيام حيث الملاحظة هي العمل نفسه)
+  final bool collapsible;
+  const NoteCard({super.key, required this.text, this.collapsible = true});
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
+    final body = Directionality(
+      textDirection: TextDirection.rtl,
+      child: Text(text,
+          style: const TextStyle(
+              fontFamily: 'Amiri', fontSize: 17, height: 1.8, color: Colors.white)),
+    );
+    if (!collapsible) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
+        decoration: BoxDecoration(
+          color: const Color(0x22FFFFFF),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: const Color(0x66C9A227)),
+        ),
+        child: body,
+      );
+    }
     return Container(
       decoration: BoxDecoration(
         color: const Color(0x22FFFFFF),
@@ -274,14 +295,7 @@ class _NoteCard extends StatelessWidget {
               style: const TextStyle(
                   color: NibrasColors.goldLight, fontWeight: FontWeight.w700, fontSize: 14)),
           childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-          children: [
-            Directionality(
-              textDirection: TextDirection.rtl,
-              child: Text(text,
-                  style: const TextStyle(
-                      fontFamily: 'Amiri', fontSize: 17, height: 1.8, color: Colors.white)),
-            ),
-          ],
+          children: [body],
         ),
       ),
       ),

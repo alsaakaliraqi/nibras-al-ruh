@@ -65,6 +65,7 @@ flutter:
     - assets/data/events_1448.json
     - assets/data/events_1448_i18n.json
     - assets/data/taqibat.json
+    - assets/data/amal/
     - assets/quran/quran-uthmani.txt
     - assets/quran/quran-data.xml
     - assets/branding/wizan-app-icon.png
