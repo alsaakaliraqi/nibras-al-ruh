@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أصوات الأذان تُستدعى بالاسم من الإشعارات، فنمنع حذفها عند تصغير الموارد في نسخة الإصدار -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@raw/adhan_alawi,@raw/adhan_makki,@raw/adhan_mousawi,@raw/adhan_razawi" />

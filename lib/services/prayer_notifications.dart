@@ -2,6 +2,8 @@
 // نجدول 7 أيام قدام: أذان + تذكير تعقيب لثلاثة أوقات = 42 تنبيهاً كحد أقصى
 // (iOS يسمح بـ 64 تنبيهاً مجدولاً) ونعيد الجدولة كل ما ينفتح التطبيق.
 
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -10,6 +12,7 @@ import 'package:timezone/timezone.dart' as tz;
 
 import '../engine/sistani_times.dart';
 import '../l10n/strings.dart';
+import 'adhan_player.dart';
 
 class PrayerNotifications {
   PrayerNotifications._();
@@ -28,7 +31,9 @@ class PrayerNotifications {
     await reschedule(lang);
   }
 
-  /// على أندرويد صوت القناة ثابت بعد إنشائها، فلكل صوت قناة مستقلة
+  /// على أندرويد صوت القناة ثابت بعد إنشائها، فلكل صوت قناة مستقلة.
+  /// قنوات «full» تستخدم الأذان الكامل (القنوات القديمة كانت بمقطع 29 ثانية).
+  /// على iOS صوت الإشعار محدود بـ30 ثانية؛ وإذا التطبيق مفتوح لا نشغّل المقطع لأن AdhanPlayer يشغّل الأذان كاملاً.
   static NotificationDetails detailsFor(String sound) {
     if (sound == 'default') {
       return const NotificationDetails(
@@ -38,13 +43,13 @@ class PrayerNotifications {
       );
     }
     return NotificationDetails(
-      android: AndroidNotificationDetails('prayer_adhan_$sound', 'Adhan ($sound)',
+      android: AndroidNotificationDetails('prayer_adhan_full_$sound', 'Adhan ($sound)',
           importance: Importance.high,
           priority: Priority.high,
           playSound: true,
           sound: RawResourceAndroidNotificationSound('adhan_$sound')),
       iOS: DarwinNotificationDetails(
-          presentSound: true, presentAlert: true, sound: 'adhan_$sound.wav'),
+          presentSound: false, presentAlert: true, sound: 'adhan_$sound.wav'),
     );
   }
   static const _daysAhead = 7;
@@ -58,6 +63,7 @@ class PrayerNotifications {
   void _onTap(NotificationResponse r) {
     final p = r.payload;
     if (p != null && p.startsWith('taqib:')) openTaqib.value = p.substring(6);
+    if (p != null && p.startsWith('adhan:')) AdhanPlayer.instance.onNotificationTap(p.substring(6));
   }
 
   Future<bool> taqibEnabled() async =>
@@ -145,6 +151,7 @@ class PrayerNotifications {
   /// يمسح كل التنبيهات ويجدولها من جديد حسب الإعدادات وآخر موقع معروف
   Future<void> reschedule(String lang) async {
     await init();
+    unawaited(AdhanPlayer.instance.armForeground());
     await _plugin.cancelAll();
     final p = await SharedPreferences.getInstance();
     final lat = p.getDouble('last_lat'), lng = p.getDouble('last_lng');
@@ -201,6 +208,7 @@ class PrayerNotifications {
           androidScheduleMode: mode,
           title: s.t('notifTitle', n: s.t(pr)),
           body: s.t('notifBody'),
+          payload: 'adhan:$pr',
         );
       }
     }

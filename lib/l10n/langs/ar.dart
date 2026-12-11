@@ -115,6 +115,7 @@ const arPack = LangPack(
     'eventsArabicNote': '',
     'notifications': 'تنبيهات الأذان',
     'notifTitle': 'حان الآن موعد أذان {n}',
+    'adhanStop': 'إيقاف الأذان',
     'notifBody': 'نبراس المسلم',
     'notifDenied': 'التنبيهات مرفوضة من إعدادات الجهاز. فعّلها من الإعدادات ثم الإشعارات.',
     'notifNeedLoc': 'التنبيهات تعتمد على آخر موقع معروف، افتح الرئيسية مرة حتى يتحدد موقعك.',

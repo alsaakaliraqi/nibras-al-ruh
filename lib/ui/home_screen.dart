@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/hijri_calendar.dart';
 import '../l10n/strings.dart';
 import '../services/favorites.dart';
+import '../services/adhan_player.dart';
 import '../services/prayer_notifications.dart';
 import 'notifications_screen.dart';
 import 'prayer_view.dart';
@@ -20,7 +21,7 @@ class HomeScreen extends StatefulWidget {
   State<HomeScreen> createState() => _HomeScreenState();
 }
 
-class _HomeScreenState extends State<HomeScreen> {
+class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   Position? _pos;
   String? _locErrorKey;
   HijriCalendar? _cal;
@@ -35,6 +36,10 @@ class _HomeScreenState extends State<HomeScreen> {
     Favorites.instance.load();
     PrayerNotifications.instance.openTaqib.addListener(_openTaqib);
     WidgetsBinding.instance.addPostFrameCallback((_) => _openTaqib());
+    WidgetsBinding.instance.addObserver(this);
+    AdhanPlayer.instance.playing.addListener(_onAdhan);
+    WidgetsBinding.instance.addPostFrameCallback((_) => _onAdhan());
+    AdhanPlayer.instance.armForeground();
     _locate();
     _ticker = Timer.periodic(const Duration(seconds: 1),
         (_) => setState(() => _now = DateTime.now()));
@@ -44,7 +49,46 @@ class _HomeScreenState extends State<HomeScreen> {
   void dispose() {
     _ticker?.cancel();
     PrayerNotifications.instance.openTaqib.removeListener(_openTaqib);
+    AdhanPlayer.instance.playing.removeListener(_onAdhan);
+    WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) AdhanPlayer.instance.armForeground();
+    if (state == AppLifecycleState.paused) AdhanPlayer.instance.disarm();
+  }
+
+  bool _adhanDialog = false;
+
+  /// نافذة الأذان الكامل مع زر الإيقاف؛ تنغلق لحالها إذا خلص الأذان
+  void _onAdhan() {
+    final pr = AdhanPlayer.instance.playing.value;
+    if (!mounted) return;
+    if (pr == null) {
+      if (_adhanDialog) Navigator.of(context, rootNavigator: true).pop();
+      return;
+    }
+    if (_adhanDialog) return;
+    _adhanDialog = true;
+    final s = S.of(context);
+    showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Text(s.t('notifTitle', n: s.t(pr)), textAlign: TextAlign.center),
+        content: const Icon(Icons.mosque_rounded, size: 56, color: NibrasColors.gold),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          FilledButton.icon(
+            onPressed: () => AdhanPlayer.instance.stop(),
+            icon: const Icon(Icons.stop_rounded),
+            label: Text(s.t('adhanStop')),
+          ),
+        ],
+      ),
+    ).then((_) => _adhanDialog = false);
   }
 
   void _openTaqib() {

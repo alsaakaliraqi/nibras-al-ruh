@@ -115,6 +115,7 @@ const enPack = LangPack(
     'eventsArabicNote': 'Occasion texts are shown in Arabic until approved translations are available.',
     'notifications': 'Adhan alerts',
     'notifTitle': 'It is time for {n}',
+    'adhanStop': 'Stop adhan',
     'notifBody': 'Nibras Al-Muslim',
     'notifDenied': 'Notifications are blocked in device settings. Enable them under Settings > Notifications.',
     'notifNeedLoc': 'Alerts use your last known location. Open Home once so it can be found.',

@@ -115,6 +115,7 @@ const dePack = LangPack(
     'eventsArabicNote': 'Anlässe werden bis zu geprüften Übersetzungen auf Arabisch angezeigt.',
     'notifications': 'Gebetserinnerungen',
     'notifTitle': 'Es ist Zeit für {n}',
+    'adhanStop': 'Adhan stoppen',
     'notifBody': 'Nibras Al-Muslim',
     'notifDenied': 'Mitteilungen sind in den Geräteeinstellungen blockiert.',
     'notifNeedLoc': 'Erinnerungen nutzen den letzten Standort. Öffnen Sie einmal die Startseite.',

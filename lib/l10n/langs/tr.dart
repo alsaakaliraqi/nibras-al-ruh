@@ -115,6 +115,7 @@ const trPack = LangPack(
     'eventsArabicNote': 'Onaylı çeviriler gelene kadar vesileler Arapça gösterilir.',
     'notifications': 'Ezan bildirimleri',
     'notifTitle': '{n} vakti girdi',
+    'adhanStop': 'Ezanı durdur',
     'notifBody': 'Nibras Al-Muslim',
     'notifDenied': 'Bildirimler cihaz ayarlarında engelli.',
     'notifNeedLoc': 'Bildirimler son konumu kullanır; Ana sayfayı bir kez açın.',
