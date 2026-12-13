@@ -4,6 +4,8 @@
 import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 
+import 'hijri_offset.dart';
+
 class HijriMonth {
   final int month;
   final String name;
@@ -54,10 +56,12 @@ class HijriCalendar {
   static Future<HijriCalendar> load() async {
     final raw = await rootBundle.loadString('assets/data/events_1448.json');
     final j = jsonDecode(raw) as Map<String, dynamic>;
+    // تعديل المستخدم (± أيام) يزيح بدايات كل الأشهر حتى يطابق ثبوت الهلال عند مرجعه
+    final off = HijriOffset.instance.value;
     final months = (j['months'] as List).map((m) {
       final s = DateTime.parse(m['expected_start'] as String);
       return HijriMonth(m['month'] as int, m['name'] as String,
-          DateTime(s.year, s.month, s.day), m['expected_length'] as int,
+          DateTime(s.year, s.month, s.day + off), m['expected_length'] as int,
           m['status'] == 'confirmed');
     }).toList();
     final i18n = jsonDecode(

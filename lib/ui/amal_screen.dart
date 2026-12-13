@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../data/amal.dart';
 import '../data/hijri_calendar.dart';
+import '../data/hijri_offset.dart';
 import '../data/taqibat.dart';
 import '../l10n/strings.dart';
 import 'prayer_view.dart';
@@ -18,7 +19,21 @@ class AmalMonthsScreen extends StatefulWidget {
 }
 
 class _AmalMonthsScreenState extends State<AmalMonthsScreen> {
-  late final Future<HijriCalendar> _cal = HijriCalendar.load();
+  Future<HijriCalendar> _cal = HijriCalendar.load();
+
+  void _reload() => setState(() => _cal = HijriCalendar.load());
+
+  @override
+  void initState() {
+    super.initState();
+    HijriOffset.instance.addListener(_reload);
+  }
+
+  @override
+  void dispose() {
+    HijriOffset.instance.removeListener(_reload);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

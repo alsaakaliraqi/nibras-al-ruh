@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/hijri_offset.dart';
 import '../engine/prayer_calc.dart';
 import '../l10n/locale_controller.dart';
 import '../l10n/strings.dart';
 import '../main.dart';
 import '../services/prayer_notifications.dart';
+import 'hijri_offset_screen.dart';
 import 'notifications_screen.dart';
 import 'prayer_view.dart';
 import 'theme.dart';
@@ -65,6 +67,23 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         const SizedBox(height: 14),
 
+        // ───── تعديل التاريخ الهجري حسب ثبوت الهلال ─────
+        ListenableBuilder(
+          listenable: HijriOffset.instance,
+          builder: (context, _) => DepthCard(
+            padding: const EdgeInsets.symmetric(vertical: 4),
+            child: ListTile(
+              leading: const Icon(Icons.nightlight_round, color: NibrasColors.emerald),
+              title: Text(s.t('hijriAdj'), style: const TextStyle(fontWeight: FontWeight.w800)),
+              subtitle: Text(offsetLabel(s, HijriOffset.instance.value)),
+              trailing: Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute(builder: (_) => const HijriOffsetScreen())),
+            ),
+          ),
+        ),
+        const SizedBox(height: 14),
+
         // ───── اللغة: سطر يفتح صفحة الاختيار ─────
         DepthCard(
           padding: const EdgeInsets.symmetric(vertical: 4),
@@ -89,6 +108,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
             const SizedBox(height: 6),
             Text(s.t('aboutText'), textAlign: TextAlign.center),
+            const SizedBox(height: 10),
+            Text(s.t('aboutRelease'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontWeight: FontWeight.w700, height: 1.6)),
           ]),
         ),
         const SizedBox(height: 14),

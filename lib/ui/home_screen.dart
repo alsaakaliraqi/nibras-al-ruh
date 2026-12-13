@@ -4,6 +4,8 @@ import 'package:geolocator/geolocator.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../data/hijri_calendar.dart';
+import '../data/hijri_offset.dart';
+import 'hijri_offset_screen.dart';
 import '../l10n/strings.dart';
 import '../services/favorites.dart';
 import '../services/adhan_player.dart';
@@ -32,7 +34,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
-    HijriCalendar.load().then((c) => setState(() => _cal = c));
+    _loadCal();
+    HijriOffset.instance.addListener(_loadCal);
     Favorites.instance.load();
     PrayerNotifications.instance.openTaqib.addListener(_openTaqib);
     WidgetsBinding.instance.addPostFrameCallback((_) => _openTaqib());
@@ -48,11 +51,16 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     _ticker?.cancel();
+    HijriOffset.instance.removeListener(_loadCal);
     PrayerNotifications.instance.openTaqib.removeListener(_openTaqib);
     AdhanPlayer.instance.playing.removeListener(_onAdhan);
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
+
+  void _loadCal() => HijriCalendar.load().then((c) {
+        if (mounted) setState(() => _cal = c);
+      });
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -177,7 +185,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   // ───────── التقويم ─────────
   Widget _calendarCard(S s) {
     final h = _cal?.toHijri(_now);
-    return DepthCard(
+    // الضغط على التاريخ يفتح تعديل التاريخ الهجري، وهناك زر «مطابق»
+    return GestureDetector(
+      onTap: () => Navigator.of(context)
+          .push(MaterialPageRoute(builder: (_) => const HijriOffsetScreen())),
+      child: DepthCard(
       padding: const EdgeInsets.symmetric(vertical: 16, horizontal: 18),
       child: Column(children: [
         Text(s.weekday(_now.weekday),
@@ -190,7 +202,9 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           style: const TextStyle(
               fontSize: 27, fontWeight: FontWeight.w900, color: NibrasColors.emerald),
         ),
-        if (h != null && !h.confirmed) ...[
+        if (h != null &&
+            !h.confirmed &&
+            !HijriOffset.instance.settled(h.year, h.month, todayYear: h.year, todayMonth: h.month)) ...[
           const SizedBox(height: 6),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 2),
@@ -206,6 +220,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
             style: const TextStyle(
                 fontSize: 17, fontWeight: FontWeight.w600, color: NibrasColors.charcoal)),
       ]),
+      ),
     );
   }
 

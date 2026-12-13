@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../data/hijri_calendar.dart';
+import '../data/hijri_offset.dart';
 import '../l10n/strings.dart';
 import 'prayer_view.dart';
 import 'theme.dart';
@@ -13,11 +14,20 @@ class CalendarScreen extends StatefulWidget {
 }
 
 class _CalendarScreenState extends State<CalendarScreen> {
-  late final Future<HijriCalendar> _cal = HijriCalendar.load();
+  Future<HijriCalendar> _cal = HijriCalendar.load();
   PageController? _pages;
+
+  void _reload() => setState(() => _cal = HijriCalendar.load());
+
+  @override
+  void initState() {
+    super.initState();
+    HijriOffset.instance.addListener(_reload);
+  }
 
   @override
   void dispose() {
+    HijriOffset.instance.removeListener(_reload);
     _pages?.dispose();
     super.dispose();
   }
@@ -78,7 +88,10 @@ class _MonthView extends StatelessWidget {
           Text(
               '${info.start.day} ${s.gMonth(info.start.month)} – ${end.day} ${s.gMonth(end.month)} ${end.year}',
               style: const TextStyle(color: Colors.white, fontSize: 14)),
-          if (!info.confirmed)
+          if (!info.confirmed &&
+              !(today != null &&
+                  HijriOffset.instance.settled(cal.year, info.month,
+                      todayYear: today!.year, todayMonth: today!.month)))
             Text(s.t('calExpected'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Color(0xCCFFFFFF), fontSize: 12)),

@@ -101,6 +101,15 @@ class _DedicationScreenState extends State<DedicationScreen> {
                                 ),
                               ]),
                             ),
+                          const SizedBox(height: 16),
+                          Text(s.t('dedDua'),
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                  fontFamily: latin ? 'Cairo' : 'Amiri',
+                                  fontSize: 20,
+                                  fontWeight: FontWeight.w700,
+                                  color: NibrasColors.emerald,
+                                  height: 1.5)),
                           const SizedBox(height: 22),
                           FilledButton(
                             style: FilledButton.styleFrom(
