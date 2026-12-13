@@ -330,6 +330,8 @@ class _AmalItemsScreenState extends State<AmalItemsScreen> {
                   style: const TextStyle(color: NibrasColors.goldLight, fontSize: 16)),
             ),
           for (var si = 0; si < widget.sections.length; si++) ...[
+            // قسم بلا عنوان (مثل صفحة دعاء واحد) لا يُعرض له رأس
+            if (widget.sections[si].$1.isNotEmpty)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(children: [
