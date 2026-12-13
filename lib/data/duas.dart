@@ -45,8 +45,14 @@ class DuaText {
 
   static Future<DuaText?> load(String id) async {
     if (!available.contains(id)) return null;
-    if (_cache[id] != null) return _cache[id];
-    return _cache[id] = parse(await rootBundle.loadString('assets/data/duas/$id.json'));
+    return loadFrom('duas', id);
+  }
+
+  /// تحميل نص من مجلد بيانات (الأدعية أو الزيارات)
+  static Future<DuaText> loadFrom(String folder, String id) async {
+    final key = '$folder/$id';
+    if (_cache[key] != null) return _cache[key]!;
+    return _cache[key] = parse(await rootBundle.loadString('assets/data/$folder/$id.json'));
   }
 
   static DuaText parse(String raw) {
