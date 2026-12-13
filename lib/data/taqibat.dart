@@ -9,8 +9,10 @@ class TaqibItem {
   final String? step; // مفتاح تعليمة مترجمة (ثم تقول، بعد تسبيح الزهراء…)
   final String? instr; // نص التعليمة العربي الأصلي إن وجد
   final int? repeat; // عدد التكرار
+  final List<String> refs; // إحالات إلى نصوص موجودة في التطبيق: 'duas:kumayl'، 'ziyarat:husayn_rajab'
 
-  const TaqibItem({required this.isDua, required this.text, this.step, this.instr, this.repeat});
+  const TaqibItem(
+      {required this.isDua, required this.text, this.step, this.instr, this.repeat, this.refs = const []});
 
   factory TaqibItem.fromJson(Map<String, dynamic> j) => TaqibItem(
         isDua: j['k'] == 'dua',
@@ -18,6 +20,7 @@ class TaqibItem {
         step: j['step'] as String?,
         instr: j['instr'] as String?,
         repeat: j['n'] as int?,
+        refs: [for (final r in (j['refs'] as List? ?? const [])) r as String],
       );
 }
 

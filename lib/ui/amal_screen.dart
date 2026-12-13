@@ -1,3 +1,4 @@
+import 'ref_links.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -359,8 +360,12 @@ class _AmalItemsScreenState extends State<AmalItemsScreen> {
                       onCount: (v) => setState(() => _counts['$si:$i'] = v),
                       scale: _scale,
                     )
-                  : NoteCard(
-                      text: widget.sections[si].$2[i].text, collapsible: false, scale: _scale),
+                  : Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                      NoteCard(
+                          text: widget.sections[si].$2[i].text, collapsible: false, scale: _scale),
+                      if (widget.sections[si].$2[i].refs.isNotEmpty)
+                        RefLinks(refs: widget.sections[si].$2[i].refs),
+                    ]),
               const SizedBox(height: 12),
             ],
           ],
