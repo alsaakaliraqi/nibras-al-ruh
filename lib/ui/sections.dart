@@ -4,6 +4,8 @@ import '../l10n/strings.dart';
 import '../services/favorites.dart';
 import 'prayer_view.dart';
 import 'amal_screen.dart';
+import 'calendar_screen.dart';
+import 'tasbih_screen.dart';
 import 'duas_screen.dart';
 import 'khatma_screen.dart';
 import 'quran_screen.dart';
@@ -60,6 +62,8 @@ void openSection(BuildContext context, Section sec, LatLng? pos) {
       'khatmat' => const KhatmaScreen(),
       'amal' => const AmalMonthsScreen(),
       'duas' => const DuasScreen(),
+      'tasbih' => const TasbihScreen(),
+      'calendar' => const CalendarScreen(),
       _ => _MessagePage(title: s.t(sec.titleKey), message: s.t('soon')),
     };
   }
