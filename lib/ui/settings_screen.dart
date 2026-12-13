@@ -47,8 +47,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         const SizedBox(height: 14),
 
-        // ───── المذهب: سطر يفتح صفحة مواقيت الصلاة ─────
-        ListenableBuilder(
+        // ───── المذهب: سطر يفتح صفحة مواقيت الصلاة (مخفي لحين مطابقة الوضع السني) ─────
+        if (PrayerCalc.sunniEnabled) ListenableBuilder(
           listenable: PrayerCalc.instance,
           builder: (context, _) {
             final c = PrayerCalc.instance;
@@ -65,7 +65,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             );
           },
         ),
-        const SizedBox(height: 14),
+        if (PrayerCalc.sunniEnabled) const SizedBox(height: 14),
 
         // ───── تعديل التاريخ الهجري حسب ثبوت الهلال ─────
         ListenableBuilder(
@@ -242,7 +242,24 @@ class MadhhabScreen extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 6),
                 child: Column(children: [
                   for (final m in SunniMethod.all)
-                    _radio(s.t('m_${m.id}'), c.method == m.id, () => _apply(context, method: m.id)),
+                    _radio(s.t('m_${m.id}'), c.method == m.id, () => _apply(context, method: m.id),
+                        sub: s.t('md_${m.id}')),
+                ]),
+              ),
+              const SizedBox(height: 12),
+              // ليش تختلف المواقيت بين الطرق والتطبيقات
+              DepthCard(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(children: [
+                    const Icon(Icons.info_outline, color: NibrasColors.emerald),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(s.t('calcWhy'),
+                          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
+                    ),
+                  ]),
+                  const SizedBox(height: 6),
+                  Text(s.t('calcWhyText'), style: const TextStyle(height: 1.6)),
                 ]),
               ),
               head('asrMethod'),

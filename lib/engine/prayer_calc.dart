@@ -10,15 +10,26 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'sistani_times.dart';
 
-/// طريقة حساب سنية: زاوية الفجر، وزاوية العشاء أو مدته بعد المغرب بالدقائق
+/// طريقة حساب سنية: زاوية الفجر، وزاوية العشاء أو مدته بعد المغرب بالدقائق،
+/// ودقائق احتياط تضاف للظهر والعصر والمغرب (كما في جداول بعض الأوقاف)
 class SunniMethod {
   final String id;
   final double fajrAngle;
   final double? ishaAngle;
   final int? ishaMinutes;
-  const SunniMethod(this.id, this.fajrAngle, {this.ishaAngle, this.ishaMinutes});
+  final int dhuhrAdd, asrAdd, maghribAdd, ishaAdd;
+  const SunniMethod(this.id, this.fajrAngle,
+      {this.ishaAngle,
+      this.ishaMinutes,
+      this.dhuhrAdd = 0,
+      this.asrAdd = 0,
+      this.maghribAdd = 0,
+      this.ishaAdd = 0});
 
   static const all = [
+    // ديوان الوقف السني – العراق: زوايا رابطة العالم الإسلامي مع احتياط الظهر والعصر والمغرب،
+    // مطابقة لمواقيت موقع الديوان الرسمي dws.gov.iq لبغداد (كانون الأول 2026، والعشاء 6:20)
+    SunniMethod('iraqWaqf', 18, ishaAngle: 17, dhuhrAdd: 5, asrAdd: 4, maghribAdd: 4, ishaAdd: 1),
     SunniMethod('mwl', 18, ishaAngle: 17), // رابطة العالم الإسلامي
     SunniMethod('ummAlQura', 18.5, ishaMinutes: 90), // أم القرى
     SunniMethod('egypt', 19.5, ishaAngle: 17.5), // الهيئة المصرية العامة للمساحة
@@ -75,13 +86,14 @@ class SunniEngine {
         : SistaniEngine.timeForAltitude(jd0, lat, lng, -method.ishaAngle!, 1);
 
     DateTime? d(double? h) => SistaniEngine.toDate(dayUtc, h);
+    double? add(double? h, int m) => h == null ? null : h + m / 60;
     return DayTimes(
       fajr: d(fajrH),
       sunrise: d(sunriseH),
-      dhuhr: d(noonH + 1 / 60), // دقيقة احتياط بعد الزوال
-      asr: d(asrH),
-      maghrib: d(sunsetH),
-      isha: d(ishaH),
+      dhuhr: d(noonH + (1 + method.dhuhrAdd) / 60), // دقيقة احتياط بعد الزوال + احتياط الطريقة
+      asr: d(add(asrH, method.asrAdd)),
+      maghrib: d(add(sunsetH, method.maghribAdd)),
+      isha: d(add(ishaH, method.ishaAdd)),
     );
   }
 }
@@ -89,10 +101,13 @@ class SunniEngine {
 /// إعدادات المذهب، محفوظة على الجهاز
 class PrayerCalc extends ChangeNotifier {
   PrayerCalc._();
+
+  /// إظهار الوضع السني (الافتراضي فيه طريقة ديوان الوقف السني – العراق)
+  static const sunniEnabled = true;
   static final instance = PrayerCalc._();
 
   String madhhab = 'jafari'; // jafari | sunni
-  String method = 'mwl';
+  String method = 'iraqWaqf';
   bool hanafiAsr = false;
 
   bool get sunni => madhhab == 'sunni';
@@ -108,8 +123,8 @@ class PrayerCalc extends ChangeNotifier {
 
   Future<void> load() async {
     final p = await SharedPreferences.getInstance();
-    madhhab = p.getString('madhhab') ?? 'jafari';
-    method = p.getString('calc_method') ?? 'mwl';
+    madhhab = sunniEnabled ? (p.getString('madhhab') ?? 'jafari') : 'jafari';
+    method = p.getString('calc_method') ?? 'iraqWaqf';
     hanafiAsr = p.getBool('asr_hanafi') ?? false;
     notifyListeners();
   }
