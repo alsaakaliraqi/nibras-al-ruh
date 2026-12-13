@@ -29,7 +29,7 @@ class LocaleController extends ValueNotifier<Locale?> {
           WidgetsBinding.instance.platformDispatcher.locales)
       .languageCode;
 
-  /// يحدد اللغة الفعلية: الاختيار اليدوي، وإلا لغة الجهاز إن كانت مدعومة، وإلا العربية
+  /// يحدد اللغة الفعلية: الاختيار اليدوي، وإلا لغة الجهاز إن كانت مدعومة، وإلا الإنكليزية
   static Locale resolve(Locale? chosen, List<Locale>? device) {
     if (chosen != null) return chosen;
     for (final d in device ?? const <Locale>[]) {

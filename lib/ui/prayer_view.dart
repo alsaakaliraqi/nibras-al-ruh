@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../engine/prayer_calc.dart';
 import '../engine/sistani_times.dart';
 import '../l10n/strings.dart';
 import 'compass.dart';
@@ -84,27 +85,30 @@ class PrayerSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = S.of(context);
-    const engine = SistaniEngine();
-    final t = engine.compute(now, lat, lng);
-    final tomorrow = engine.compute(now.add(const Duration(days: 1)), lat, lng);
+    final calc = PrayerCalc.instance;
+    final t = calc.compute(now, lat, lng);
+    final tomorrow = calc.compute(now.add(const Duration(days: 1)), lat, lng);
 
-    // الصلاة القادمة: الفجر، الظهر، المغرب، وإلا فجر الغد
+    // الصلاة القادمة حسب المذهب، وإلا فجر الغد
     final candidates = <(String, DateTime?)>[
-      ('fajr', t.fajr),
-      ('dhuhr', t.dhuhr),
-      ('maghrib', t.maghrib),
+      for (final p in calc.prayers) (p, t[p]),
       ('fajr', tomorrow.fajr),
     ];
     final next = candidates.firstWhere((c) => c.$2 != null && c.$2!.isAfter(now),
         orElse: () => ('dhuhr', tomorrow.dhuhr));
 
+    const icons = {
+      'fajr': Icons.wb_twilight,
+      'sunrise': Icons.wb_sunny_outlined,
+      'dhuhr': Icons.wb_sunny,
+      'asr': Icons.light_mode_outlined,
+      'sunset': Icons.wb_twilight,
+      'maghrib': Icons.nights_stay_outlined,
+      'isha': Icons.bedtime_outlined,
+      'midnight': Icons.dark_mode_outlined,
+    };
     final rows = <(String, DateTime?, IconData)>[
-      ('fajr', t.fajr, Icons.wb_twilight),
-      ('sunrise', t.sunrise, Icons.wb_sunny_outlined),
-      ('dhuhr', t.dhuhr, Icons.wb_sunny),
-      ('sunset', t.sunset, Icons.wb_twilight),
-      ('maghrib', t.maghrib, Icons.nights_stay_outlined),
-      ('midnight', t.midnight, Icons.dark_mode_outlined),
+      for (final r in calc.rows) (r, t[r], icons[r]!),
     ];
 
     final qibla = SistaniEngine.qibla(lat, lng);
@@ -197,7 +201,7 @@ class PrayerSection extends StatelessWidget {
         ),
       Padding(
         padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Text(s.t('source'),
+        child: Text(calc.sunni ? s.t('sourceSunni', n: s.t('m_${calc.method}')) : s.t('source'),
             textAlign: TextAlign.center,
             style: const TextStyle(color: Color(0xAAFFFFFF), fontSize: 11)),
       ),

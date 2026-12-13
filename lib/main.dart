@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'l10n/locale_controller.dart';
 import 'l10n/strings.dart';
+import 'engine/prayer_calc.dart';
 import 'services/prayer_notifications.dart';
 import 'ui/dedication_screen.dart';
 import 'ui/theme.dart';
@@ -11,6 +12,7 @@ final localeController = LocaleController();
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await localeController.load();
+  await PrayerCalc.instance.load();
   await PrayerNotifications.instance.init();
   runApp(const NibrasApp());
 }

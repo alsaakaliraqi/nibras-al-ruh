@@ -10,7 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tzdata;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../engine/sistani_times.dart';
+import '../engine/prayer_calc.dart';
 import '../l10n/strings.dart';
 import 'adhan_player.dart';
 
@@ -18,7 +18,8 @@ class PrayerNotifications {
   PrayerNotifications._();
   static final instance = PrayerNotifications._();
 
-  static const prayers = ['fajr', 'dhuhr', 'maghrib'];
+  /// صلوات الأذان حسب المذهب المختار (جعفري: 3، سني: 5)
+  static List<String> get prayers => PrayerCalc.instance.prayers;
 
   /// أصوات الأذان المتاحة: default = صوت تنبيه الجهاز
   static const sounds = ['alawi', 'mousawi', 'razawi', 'makki', 'default'];
@@ -171,20 +172,19 @@ class PrayerNotifications {
     }
 
     final s = S(lang);
-    const engine = SistaniEngine();
+    final calc = PrayerCalc.instance;
     final now = DateTime.now();
     final details = detailsFor(p.getString('adhan_sound') ?? 'alawi');
 
     for (var d = 0; d < _daysAhead; d++) {
-      final t = engine.compute(now.add(Duration(days: d)), lat, lng);
-      final times = {'fajr': t.fajr, 'dhuhr': t.dhuhr, 'maghrib': t.maghrib};
+      final t = calc.compute(now.add(Duration(days: d)), lat, lng);
       for (var i = 0; i < prayers.length; i++) {
         final pr = prayers[i];
-        final at = times[pr];
+        final at = t[pr];
         if (at == null) continue;
-        // تذكير التعقيب بعد الأذان بالمدة المختارة (الظهر يجمع العصر، والمغرب يجمع العشاء)
+        // تذكير التعقيب (للفجر والظهر والمغرب فقط، حيث وردت التعقيبات) بعد الأذان بالمدة المختارة (الظهر يجمع العصر، والمغرب يجمع العشاء)
         final tq = at.add(taqibAfter);
-        if (taqibOn && tq.isAfter(now)) {
+        if (taqibOn && tq.isAfter(now) && const ['fajr', 'dhuhr', 'maghrib'].contains(pr)) {
           final name = switch (pr) {
             'dhuhr' => s.t('dhuhrAsr'),
             'maghrib' => s.t('maghribIsha'),

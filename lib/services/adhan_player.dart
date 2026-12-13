@@ -10,7 +10,7 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../engine/sistani_times.dart';
+import '../engine/prayer_calc.dart';
 import 'prayer_notifications.dart';
 
 class AdhanPlayer {
@@ -63,15 +63,14 @@ class AdhanPlayer {
         if (p.getBool('notif_$pr') ?? false) pr
     ];
     if (enabled.isEmpty) return;
-    const engine = SistaniEngine();
+    final calc = PrayerCalc.instance;
     final now = DateTime.now();
     String? nextPrayer;
     DateTime? nextAt;
     for (var d = 0; d < 2 && nextAt == null; d++) {
-      final t = engine.compute(now.add(Duration(days: d)), lat, lng);
-      final times = {'fajr': t.fajr, 'dhuhr': t.dhuhr, 'maghrib': t.maghrib};
+      final t = calc.compute(now.add(Duration(days: d)), lat, lng);
       for (final pr in enabled) {
-        final at = times[pr];
+        final at = t[pr];
         if (at == null || !at.isAfter(now)) continue;
         if (nextAt == null || at.isBefore(nextAt)) {
           nextAt = at;

@@ -1,11 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../engine/prayer_calc.dart';
 import '../l10n/locale_controller.dart';
 import '../l10n/strings.dart';
 import '../main.dart';
 import '../services/prayer_notifications.dart';
 import 'notifications_screen.dart';
+import 'prayer_view.dart';
 import 'theme.dart';
 
 class SettingsScreen extends StatefulWidget {
@@ -15,7 +17,6 @@ class SettingsScreen extends StatefulWidget {
 }
 
 class _SettingsScreenState extends State<SettingsScreen> {
-  final _notif = PrayerNotifications.instance;
 
   @override
   Widget build(BuildContext context) {
@@ -44,19 +45,40 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         const SizedBox(height: 14),
 
-        // ───── اللغة ─────
+        // ───── المذهب: سطر يفتح صفحة مواقيت الصلاة ─────
+        ListenableBuilder(
+          listenable: PrayerCalc.instance,
+          builder: (context, _) {
+            final c = PrayerCalc.instance;
+            return DepthCard(
+              padding: const EdgeInsets.symmetric(vertical: 4),
+              child: ListTile(
+                leading: const Icon(Icons.access_time_filled, color: NibrasColors.emerald),
+                title: Text(s.t('madhhab'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                subtitle: Text(c.sunni ? '${s.t('sunni')} · ${s.t('m_${c.method}')}' : s.t('jafari')),
+                trailing: Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right),
+                onTap: () => Navigator.of(context)
+                    .push(MaterialPageRoute(builder: (_) => const MadhhabScreen())),
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: 14),
+
+        // ───── اللغة: سطر يفتح صفحة الاختيار ─────
         DepthCard(
-          padding: const EdgeInsets.symmetric(vertical: 6),
-          child: Column(children: [
-            ListTile(
-              leading: const Icon(Icons.language, color: NibrasColors.emerald),
-              title: Text(s.t('language'),
-                  style: const TextStyle(fontWeight: FontWeight.w800)),
-            ),
-            const Divider(height: 1),
-            _langOption(null, s.t('deviceLang'), chosen == null),
-            for (final l in supportedLangs) _langOption(l.code, l.nativeName, chosen == l.code),
-          ]),
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: ListTile(
+            leading: const Icon(Icons.language, color: NibrasColors.emerald),
+            title: Text(s.t('language'), style: const TextStyle(fontWeight: FontWeight.w800)),
+            subtitle: Text(chosen == null
+                ? s.t('deviceLang')
+                : supportedLangs.firstWhere((l) => l.code == chosen).nativeName),
+            trailing: Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right),
+            onTap: () => Navigator.of(context)
+                .push(MaterialPageRoute(builder: (_) => const LanguageScreen()))
+                .then((_) => setState(() {})),
+          ),
         ),
         const SizedBox(height: 14),
 
@@ -100,6 +122,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+}
+
+/// صفحة اختيار اللغة: لغة الجهاز (الافتراضي) أو إحدى اللغات المدعومة
+class LanguageScreen extends StatefulWidget {
+  const LanguageScreen({super.key});
+  @override
+  State<LanguageScreen> createState() => _LanguageScreenState();
+}
+
+class _LanguageScreenState extends State<LanguageScreen> {
+  final _notif = PrayerNotifications.instance;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final chosen = localeController.value?.languageCode;
+    return NibrasPage(
+      title: s.t('language'),
+      child: ListView(padding: const EdgeInsets.all(16), children: [
+        DepthCard(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Column(children: [
+            _langOption(null, s.t('deviceLang'), chosen == null),
+            const Divider(height: 1),
+            for (final l in supportedLangs) _langOption(l.code, l.nativeName, chosen == l.code),
+          ]),
+        ),
+      ]),
+    );
+  }
+
   Widget _langOption(String? code, String label, bool selected) {
     return ListTile(
       title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
@@ -110,7 +163,78 @@ class _SettingsScreenState extends State<SettingsScreen> {
         await localeController.set(code);
         final lang = LocaleController.resolveCode(code);
         await _notif.reschedule(lang);
+        if (mounted) setState(() {});
       },
+    );
+  }
+}
+
+/// صفحة المذهب: جعفري (الافتراضي) أو سني مع طريقة الحساب وطريقة العصر
+class MadhhabScreen extends StatelessWidget {
+  const MadhhabScreen({super.key});
+
+  Future<void> _apply(BuildContext context, {String? madhhab, String? method, bool? hanafi}) async {
+    final lang = S.of(context).lang;
+    await PrayerCalc.instance.set(madhhab: madhhab, method: method, hanafiAsr: hanafi);
+    await PrayerNotifications.instance.reschedule(lang);
+  }
+
+  Widget _radio(String label, bool selected, VoidCallback onTap, {String? sub}) => ListTile(
+        title: Text(label, style: const TextStyle(fontWeight: FontWeight.w600)),
+        subtitle: sub == null ? null : Text(sub),
+        trailing: selected
+            ? const Icon(Icons.check_circle, color: NibrasColors.gold)
+            : const Icon(Icons.circle_outlined, color: Colors.black26),
+        onTap: onTap,
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    return NibrasPage(
+      title: s.t('madhhab'),
+      child: ListenableBuilder(
+        listenable: PrayerCalc.instance,
+        builder: (context, _) {
+          final c = PrayerCalc.instance;
+          Widget head(String k) => Padding(
+                padding: const EdgeInsets.fromLTRB(4, 14, 4, 6),
+                child: Text(s.t(k),
+                    style: const TextStyle(
+                        color: NibrasColors.goldLight, fontSize: 17, fontWeight: FontWeight.w800)),
+              );
+          return ListView(padding: const EdgeInsets.all(16), children: [
+            DepthCard(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(children: [
+                _radio(s.t('jafari'), !c.sunni, () => _apply(context, madhhab: 'jafari'),
+                    sub: s.t('source').split('\n').first),
+                const Divider(height: 1),
+                _radio(s.t('sunni'), c.sunni, () => _apply(context, madhhab: 'sunni')),
+              ]),
+            ),
+            if (c.sunni) ...[
+              head('calcMethod'),
+              DepthCard(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(children: [
+                  for (final m in SunniMethod.all)
+                    _radio(s.t('m_${m.id}'), c.method == m.id, () => _apply(context, method: m.id)),
+                ]),
+              ),
+              head('asrMethod'),
+              DepthCard(
+                padding: const EdgeInsets.symmetric(vertical: 6),
+                child: Column(children: [
+                  _radio(s.t('asrShafii'), !c.hanafiAsr, () => _apply(context, hanafi: false)),
+                  const Divider(height: 1),
+                  _radio(s.t('asrHanafi'), c.hanafiAsr, () => _apply(context, hanafi: true)),
+                ]),
+              ),
+            ],
+          ]);
+        },
+      ),
     );
   }
 }

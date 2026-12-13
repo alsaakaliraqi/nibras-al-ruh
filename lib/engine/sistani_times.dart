@@ -138,6 +138,14 @@ class SistaniEngine {
     );
   }
 
+  // أدوات فلكية مشتركة مع محرك المواقيت السنية (prayer_calc.dart)
+  static double julian(int y, int m, int d) => _julian(y, m, d);
+  static List<double> sun(double jd) => _sun(jd);
+  static double? timeForAltitude(double jd0, double lat, double lng, double alt, int dir) =>
+      _timeForAltitude(jd0, lat, lng, alt, dir);
+  static double noonUtc(double jd0, double lng) => _noonUtc(jd0, lng);
+  static DateTime? toDate(DateTime dayUtc, double? hours) => _toDate(dayUtc, hours);
+
   /// اتجاه القبلة بالدرجات من الشمال الجغرافي باتجاه عقارب الساعة
   static double qibla(double lat, double lng) {
     final dLng = _rad(kaabaLng - lng);
