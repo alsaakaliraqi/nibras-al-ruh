@@ -1,4 +1,4 @@
-// نصوص واجهة نبراس المسلم – English (en)
+// نصوص واجهة نبراس الجنان – English (en)
 // لإضافة لغة جديدة: انسخ هذا الملف، ترجم كل القيم، وسجّل اللغة في strings.dart.
 // الاختبار test/l10n_test.dart يتأكد إن ما ناقص أي نص.
 
@@ -6,7 +6,7 @@ import '../lang_pack.dart';
 
 const enPack = LangPack(
   strings: {
-    'appSub': 'Nibras Al-Muslim',
+    'appSub': 'Nibras Al-Jinan',
     'nextPrayer': 'Next prayer',
     'fajr': 'Fajr',
     'sunrise': 'Sunrise',
@@ -165,12 +165,12 @@ const enPack = LangPack(
     'notifications': 'Adhan alerts',
     'notifTitle': 'It is time for {n}',
     'adhanStop': 'Stop adhan',
-    'notifBody': 'Nibras Al-Muslim',
+    'notifBody': 'Nibras Al-Jinan',
     'notifDenied': 'Notifications are blocked in device settings. Enable them under Settings > Notifications.',
     'notifNeedLoc': 'Alerts use your last known location. Open Home once so it can be found.',
     'about': 'About',
     'aboutText': 'A free, open-source app — an ongoing charity. No ads, no data collection.',
-    'aboutRelease': "Anyone may use, copy, modify or share this app with our full blessing, on condition that the source is credited: the Nibras Al-Muslim app. The sources listed below keep their own terms.",
+    'aboutRelease': "Anyone may use, copy, modify or share this app with our full blessing, on condition that the source is credited: the Nibras Al-Jinan app. The sources listed below keep their own terms.",
     'craftedBy': 'Designed & developed by',
     'dedTitle': 'May God have mercy on whoever gifts the reward of Surat Al-Fatiha to',
     'ded1': 'The martyr Wedad Shinyar Shaheen',

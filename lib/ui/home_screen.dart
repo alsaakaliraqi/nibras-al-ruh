@@ -295,7 +295,7 @@ class _Header extends StatelessWidget {
           ),
           ShaderMask(
             shaderCallback: (r) => goldGradient.createShader(r),
-            child: const Text('نبراس المسلم',
+            child: const Text('نبراس الجنان',
                 textDirection: TextDirection.rtl,
                 style: TextStyle(
                     fontSize: 32, fontWeight: FontWeight.w900, color: Colors.white)),

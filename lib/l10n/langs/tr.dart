@@ -1,4 +1,4 @@
-// نصوص واجهة نبراس المسلم – Türkçe (tr)
+// نصوص واجهة نبراس الجنان – Türkçe (tr)
 // لإضافة لغة جديدة: انسخ هذا الملف، ترجم كل القيم، وسجّل اللغة في strings.dart.
 // الاختبار test/l10n_test.dart يتأكد إن ما ناقص أي نص.
 
@@ -6,7 +6,7 @@ import '../lang_pack.dart';
 
 const trPack = LangPack(
   strings: {
-    'appSub': 'Nibras Al-Muslim',
+    'appSub': 'Nibras Al-Jinan',
     'nextPrayer': 'Sıradaki namaz',
     'fajr': 'Sabah',
     'sunrise': 'Güneş doğuşu',
@@ -165,12 +165,12 @@ const trPack = LangPack(
     'notifications': 'Ezan bildirimleri',
     'notifTitle': '{n} vakti girdi',
     'adhanStop': 'Ezanı durdur',
-    'notifBody': 'Nibras Al-Muslim',
+    'notifBody': 'Nibras Al-Jinan',
     'notifDenied': 'Bildirimler cihaz ayarlarında engelli.',
     'notifNeedLoc': 'Bildirimler son konumu kullanır; Ana sayfayı bir kez açın.',
     'about': 'Hakkında',
     'aboutText': 'Ücretsiz, açık kaynaklı bir uygulama — sadaka-i cariye. Reklam yok, veri toplama yok.',
-    'aboutRelease': "Bu uygulamayı kullanan, kopyalayan, değiştiren veya yayan herkes kaynak gösterilmesi şartıyla helaldir: Nibras Al-Muslim uygulaması. Aşağıda belirtilen kaynakların kendi şartları geçerlidir.",
+    'aboutRelease': "Bu uygulamayı kullanan, kopyalayan, değiştiren veya yayan herkes kaynak gösterilmesi şartıyla helaldir: Nibras Al-Jinan uygulaması. Aşağıda belirtilen kaynakların kendi şartları geçerlidir.",
     'craftedBy': 'Tasarım ve geliştirme',
     'dedTitle': 'Fatiha suresinin sevabını şunlara bağışlayana Allah rahmet etsin',
     'ded1': 'Şehit Wedad Shinyar Shaheen',

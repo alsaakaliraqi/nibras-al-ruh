@@ -31,7 +31,7 @@ class NibrasApp extends StatelessWidget {
         final locale = LocaleController.resolve(chosen, device);
         final rtl = S(locale.languageCode).rtl;
         return MaterialApp(
-          title: 'نبراس المسلم',
+          title: 'نبراس الجنان',
           debugShowCheckedModeBanner: false,
           locale: locale,
           supportedLocales: [for (final l in supportedLangs) Locale(l.code)],

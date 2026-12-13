@@ -1,4 +1,4 @@
-// نصوص واجهة نبراس المسلم – Deutsch (de)
+// نصوص واجهة نبراس الجنان – Deutsch (de)
 // لإضافة لغة جديدة: انسخ هذا الملف، ترجم كل القيم، وسجّل اللغة في strings.dart.
 // الاختبار test/l10n_test.dart يتأكد إن ما ناقص أي نص.
 
@@ -6,7 +6,7 @@ import '../lang_pack.dart';
 
 const dePack = LangPack(
   strings: {
-    'appSub': 'Nibras Al-Muslim',
+    'appSub': 'Nibras Al-Jinan',
     'nextPrayer': 'Nächstes Gebet',
     'fajr': 'Fadschr',
     'sunrise': 'Sonnenaufgang',
@@ -165,12 +165,12 @@ const dePack = LangPack(
     'notifications': 'Gebetserinnerungen',
     'notifTitle': 'Es ist Zeit für {n}',
     'adhanStop': 'Adhan stoppen',
-    'notifBody': 'Nibras Al-Muslim',
+    'notifBody': 'Nibras Al-Jinan',
     'notifDenied': 'Mitteilungen sind in den Geräteeinstellungen blockiert.',
     'notifNeedLoc': 'Erinnerungen nutzen den letzten Standort. Öffnen Sie einmal die Startseite.',
     'about': 'Über',
     'aboutText': 'Eine kostenlose Open-Source-App – eine fortdauernde Spende. Keine Werbung, keine Datensammlung.',
-    'aboutRelease': "Jeder darf diese App mit unserem vollen Einverständnis nutzen, kopieren, ändern oder weitergeben – unter der Bedingung, dass die Quelle genannt wird: die App Nibras Al-Muslim. Für die unten genannten Quellen gelten deren eigene Bedingungen.",
+    'aboutRelease': "Jeder darf diese App mit unserem vollen Einverständnis nutzen, kopieren, ändern oder weitergeben – unter der Bedingung, dass die Quelle genannt wird: die App Nibras Al-Jinan. Für die unten genannten Quellen gelten deren eigene Bedingungen.",
     'craftedBy': 'Gestaltet & entwickelt von',
     'dedTitle': 'Möge Gott sich dessen erbarmen, der den Lohn der Sure Al-Fatiha widmet an',
     'ded1': 'Die Märtyrerin Wedad Shinyar Shaheen',
