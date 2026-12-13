@@ -9,6 +9,7 @@ import '../main.dart';
 import '../services/prayer_notifications.dart';
 import 'hijri_offset_screen.dart';
 import 'notifications_screen.dart';
+import 'onboarding_screen.dart';
 import 'prayer_view.dart';
 import 'theme.dart';
 
@@ -97,6 +98,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onTap: () => Navigator.of(context)
                 .push(MaterialPageRoute(builder: (_) => const LanguageScreen()))
                 .then((_) => setState(() {})),
+          ),
+        ),
+        const SizedBox(height: 14),
+
+        // ───── طريقة الاستخدام ─────
+        DepthCard(
+          padding: const EdgeInsets.symmetric(vertical: 4),
+          child: ListTile(
+            leading: const Icon(Icons.menu_book, color: NibrasColors.emerald),
+            title: Text(s.t('obGuide'), style: const TextStyle(fontWeight: FontWeight.w800)),
+            trailing: Icon(s.rtl ? Icons.chevron_left : Icons.chevron_right),
+            onTap: () => Navigator.of(context).push(
+                MaterialPageRoute(builder: (_) => const OnboardingScreen(fromSettings: true))),
           ),
         ),
         const SizedBox(height: 14),

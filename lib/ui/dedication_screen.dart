@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../l10n/strings.dart';
 import 'home_screen.dart';
+import 'onboarding_screen.dart';
 import 'theme.dart';
 
 /// شاشة الإهداء: تظهر عند كل فتح للتطبيق، ثم تنتقل للرئيسية تلقائياً أو بالضغط
@@ -25,13 +26,16 @@ class _DedicationScreenState extends State<DedicationScreen> {
     _timer = Timer(const Duration(seconds: 6), _continue);
   }
 
-  void _continue() {
+  Future<void> _continue() async {
     if (_left || !mounted) return;
     _left = true;
     _timer?.cancel();
+    // أول تشغيل: طريقة الاستخدام قبل الرئيسية
+    final onboarded = await OnboardingScreen.done();
+    if (!mounted) return;
     Navigator.of(context).pushReplacement(PageRouteBuilder(
       transitionDuration: const Duration(milliseconds: 600),
-      pageBuilder: (_, _, _) => const HomeScreen(),
+      pageBuilder: (_, _, _) => onboarded ? const HomeScreen() : const OnboardingScreen(),
       transitionsBuilder: (_, a, _, child) => FadeTransition(opacity: a, child: child),
     ));
   }
