@@ -36,4 +36,20 @@ void main() {
       expect(t.contains(w), isTrue, reason: w);
     }
   });
+
+  test('الأدعية العشرة كلها متاحة، وتصحيحات المطبوع باقية', () {
+    expect(DuaText.available.toSet(), DuaText.order.toSet());
+    String t(String id) => load(id).items.where((i) => i.isDua).map((i) => i.text).join('\n');
+    expect(t('kumayl').contains('يا نورُ يا قُدّوسُ'), isTrue);
+    expect(t('asharat').contains('وَالنُّشورَ حَقٌّ'), isTrue);
+    expect(t('simat').contains('مَرئىً واحِداً'), isTrue);
+    expect(t('mashlul').contains('يا كَريمُ، يا حَكيمُ، يا قَديمُ'), isTrue);
+    expect(t('mujir').contains('سُبحانَكَ يا حَكَمُ، تَعالَيتَ يا حَكيمُ'), isTrue);
+    expect(t('adila').contains('صَلَّى اللهُ عَلَيهِ وَآلِهِ وَسَلَّمَ'), isTrue);
+    final jk = load('jawshan_kabir').items.where((i) => i.isDua).toList();
+    expect(jk.length, 100);
+    expect(jk.first.text.contains('الغَوثَ الغَوثَ الغَوثَ'), isFalse);
+    expect(t('jawshan_kabir').contains('يا مَن لا يُعبَدُ إلاّ هُوَ'), isTrue);
+    expect(t('jawshan_saghir').contains('فَلَكَ الحَمدُ عَلى ذلِكَ كُلِّهِ مِن مُقتَدِرٍ'), isTrue);
+  });
 }

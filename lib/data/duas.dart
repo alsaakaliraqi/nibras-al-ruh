@@ -26,7 +26,18 @@ class DuaText {
   ];
 
   /// الأدعية التي اكتملت مطابقتها وأُضيفت حتى الآن
-  static const available = ['sabah'];
+  static const available = [
+    'sabah',
+    'kumayl',
+    'asharat',
+    'simat',
+    'mashlul',
+    'yastashir',
+    'mujir',
+    'adila',
+    'jawshan_kabir',
+    'jawshan_saghir',
+  ];
 
   static List<String> get ready => [for (final id in order) if (available.contains(id)) id];
 
